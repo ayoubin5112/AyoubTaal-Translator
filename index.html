@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AyoubTaal Translator</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#050505;color:white;
+  font-family:Arial,sans-serif;padding:24px;
+}
+header{text-align:center;margin:25px 0 35px}
+.logo{
+  color:#a855f7;font-size:65px;font-weight:bold;
+  text-shadow:0 0 25px #9333ea;
+}
+h1{font-size:27px;margin:5px}
+header p{color:#aaa}
+main{max-width:650px;margin:auto}
+.panel{
+  background:#15121b;border:1px solid #39234d;
+  border-radius:17px;padding:18px;margin-bottom:18px;
+}
+label{display:block;color:#c084fc;margin-bottom:12px}
+textarea{
+  width:100%;height:130px;resize:vertical;
+  background:#09070d;color:white;
+  border:1px solid #49305e;border-radius:12px;
+  padding:15px;font-size:16px;outline:none;
+}
+textarea:focus{border-color:#a855f7}
+.result{
+  min-height:110px;white-space:pre-wrap;
+  overflow-wrap:anywhere;line-height:2;
+  font-size:17px;color:#d8b4fe;
+  background:#09070d;border-radius:12px;
+  padding:15px;
+}
+button{
+  background:#9333ea;color:white;border:0;
+  padding:12px 17px;border-radius:10px;
+  font-size:15px;margin:7px 5px 0 0;
+}
+button:active{background:#6b21a8}
+.actions{text-align:center;margin-top:12px}
+footer{text-align:center;color:#777;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">A</div>
+<h1>AyoubTaal Translator</h1>
+<p>Tu idioma. Tu código. Tu mundo.</p>
+</header>
+
+<main>
+<div class="panel">
+<label>🇪🇸 Español</label>
+<textarea id="input" placeholder="Escribe aquí tu mensaje..."></textarea>
+</div>
+
+<div class="panel">
+<label>💜 Traducción a Ayoubtaal</label>
+<div class="result" id="output">Tu traducción aparecerá aquí...</div>
+<div class="actions">
+<button onclick="copyResult()">📋 Copiar</button>
+<button onclick="clearText()">🗑️ Borrar</button>
+</div>
+</div>
+</main>
+
+<footer>AyoubTaal Translator · Versión 1.0</footer>
+
+<script>
+const letters = [
+"A","B","C","D","E",
+"F","G","H","I","J",
+"L","M","N","O","P",
+"Q","R","S","T","U",
+"V","W","X","Y","Z"
+];
+
+function encodeLetter(letter){
+  const upper = letter.toUpperCase();
+  const index = letters.indexOf(upper);
+  if(index === -1) return letter;
+
+  const row = Math.floor(index / 5) + 1;
+  const col = (index % 5) + 1;
+
+  return ".".repeat(row) + " " + ".".repeat(col);
+}
+
+function translate(text){
+  return Array.from(text.toUpperCase()).map(char=>{
+    if(char === " ") return "   ";
+    if(char === "Ñ") return "[Ñ]";
+    if(/[0-9]/.test(char)) return char;
+    if(/[.,!?¿¡:;]/.test(char)) return char;
+
+    const code = encodeLetter(char);
+    return code === char ? char : code + " / ";
+  }).join("").replace(/ \/    /g,"   ").replace(/ \/ $/,"");
+}
+
+document.getElementById("input").addEventListener("input",()=>{
+  const text = document.getElementById("input").value;
+  document.getElementById("output").textContent =
+    text ? translate(text) : "Tu traducción aparecerá aquí...";
+});
+
+function copyResult(){
+  const result = document.getElementById("output").textContent;
+  navigator.clipboard.writeText(result);
+}
+
+function clearText(){
+  document.getElementById("input").value="";
+  document.getElementById("output").textContent=
+    "Tu traducción aparecerá aquí...";
+}
+</script>
+</body>
+</html>
