@@ -2,183 +2,250 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#9333ea">
-  <link rel="manifest" href="manifest.json">
-  <title>AyoubTaal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#9333ea">
+<link rel="manifest" href="manifest.json">
+<title>AyoubTaal</title>
 
-  <style>
-    * { box-sizing: border-box; }
+<style>
+*{box-sizing:border-box}
 
-    body {
-      margin: 0;
-      padding: 20px;
-      background: #050505;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
+:root{
+  --bg:#050505;
+  --panel:#151515;
+  --card:#25202d;
+  --text:white;
+  --muted:#aaa;
+  --primary:#9333ea;
+  --secondary:#a855f7;
+  --border:#444;
+}
 
-    .container {
-      max-width: 600px;
-      margin: auto;
-    }
+body.white{
+  --bg:#f5f3fa;
+  --panel:#ffffff;
+  --card:#eee8f7;
+  --text:#21172b;
+  --muted:#665c70;
+  --primary:#9333ea;
+  --secondary:#7e22ce;
+  --border:#d5c9e2;
+}
 
-    h1 {
-      text-align: center;
-      color: #a855f7;
-      font-size: 32px;
-    }
+body{
+  margin:0;
+  padding:18px 16px 95px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  transition:.2s;
+}
 
-    .subtitle {
-      text-align: center;
-      color: #aaa;
-    }
+.container{max-width:650px;margin:auto}
 
-    .buttons, .actions {
-      display: flex;
-      gap: 10px;
-      margin: 25px 0;
-    }
+h1{
+  text-align:center;
+  color:var(--secondary);
+  font-size:32px;
+  margin-bottom:5px;
+}
 
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 13px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+}
 
-    .mode {
-      flex: 1;
-      background: #25202d;
-      color: white;
-    }
+h3{color:var(--secondary)}
 
-    .mode.active {
-      background: #9333ea;
-    }
+textarea,.answer-input{
+  width:100%;
+  background:var(--panel);
+  color:var(--text);
+  border:2px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  font-size:17px;
+}
 
-    textarea, .answer-input {
-      width: 100%;
-      min-height: 50px;
-      background: #151515;
-      color: white;
-      border: 2px solid #444;
-      border-radius: 12px;
-      padding: 15px;
-      font-size: 17px;
-    }
+textarea{min-height:130px;resize:vertical}
 
-    textarea {
-      min-height: 130px;
-      resize: vertical;
-    }
+#output{
+  min-height:100px;
+  padding:15px;
+  background:var(--panel);
+  border:2px solid var(--primary);
+  border-radius:12px;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
 
-    h3 { color: #60a5fa; }
+button,select{
+  border:0;
+  border-radius:10px;
+  padding:13px;
+  font-weight:bold;
+  cursor:pointer;
+}
 
-    #output {
-      min-height: 100px;
-      padding: 15px;
-      background: #151515;
-      border: 2px solid #9333ea;
-      border-radius: 12px;
-      overflow-wrap: anywhere;
-      white-space: pre-wrap;
-    }
+button{background:var(--primary);color:white}
 
-    .actions button {
-      flex: 1;
-      background: #2563eb;
-      color: white;
-    }
+button:disabled{opacity:.5}
 
-    .clear {
-      background: #9333ea !important;
-    }
+.mode{
+  flex:1;
+  background:var(--card);
+  color:var(--text);
+}
 
-    .learning {
-      margin-top: 35px;
-      padding: 18px;
-      background: #151515;
-      border: 2px solid #9333ea;
-      border-radius: 15px;
-    }
+.mode.active{background:var(--primary);color:white}
 
-    .learning h2 {
-      color: #c084fc;
-      text-align: center;
-    }
+.buttons,.actions{
+  display:flex;
+  gap:9px;
+  margin:20px 0;
+}
 
-    .stats {
-      display: flex;
-      justify-content: space-around;
-      gap: 8px;
-      margin: 20px 0;
-      text-align: center;
-    }
+.actions button{flex:1}
 
-    .stat {
-      background: #25202d;
-      padding: 12px;
-      border-radius: 10px;
-      flex: 1;
-    }
+.clear{background:#6d28d9}
 
-    .stat strong {
-      display: block;
-      color: #c084fc;
-      font-size: 22px;
-      margin-top: 5px;
-    }
+.page{display:none}
+.page.active{display:block}
 
-    #question {
-      text-align: center;
-      font-size: 20px;
-      margin: 25px 0;
-      overflow-wrap: anywhere;
-    }
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:17px;
+  margin-top:18px;
+}
 
-    #quizFeedback {
-      text-align: center;
-      min-height: 25px;
-      font-weight: bold;
-    }
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  background:var(--panel);
+  border-top:1px solid var(--border);
+  padding:10px 5px;
+  z-index:10;
+}
 
-    .quiz-button {
-      width: 100%;
-      background: #9333ea;
-      color: white;
-      margin-top: 12px;
-      font-size: 16px;
-    }
+.nav-button{
+  background:transparent;
+  color:var(--muted);
+  padding:9px 12px;
+  font-size:13px;
+}
 
-    .next-button {
-      background: #2563eb;
-    }
+.nav-button.active{color:var(--secondary)}
 
-    footer {
-      text-align: center;
-      color: #777;
-      margin-top: 35px;
-      font-size: 13px;
-    }
-  </style>
+.grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  margin-top:15px;
+}
+
+.letter{
+  background:var(--card);
+  color:var(--text);
+  min-height:58px;
+  font-size:17px;
+  border:1px solid var(--border);
+}
+
+.letter.selected{
+  background:var(--primary);
+  color:white;
+}
+
+.code-display{
+  background:var(--card);
+  padding:15px;
+  border-radius:10px;
+  text-align:center;
+  font-size:22px;
+  overflow-wrap:anywhere;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  text-align:center;
+  margin:18px 0;
+}
+
+.stat{
+  background:var(--card);
+  border-radius:10px;
+  padding:12px 4px;
+}
+
+.stat strong{
+  display:block;
+  color:var(--secondary);
+  font-size:23px;
+  margin-top:6px;
+}
+
+#question{
+  text-align:center;
+  font-size:21px;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+  margin:25px 0;
+}
+
+.quiz-button{width:100%;margin-top:12px}
+
+#feedback{
+  min-height:25px;
+  text-align:center;
+  font-weight:bold;
+}
+
+.setting-label{
+  display:block;
+  margin:18px 0 8px;
+  color:var(--secondary);
+  font-weight:bold;
+}
+
+select{
+  width:100%;
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  margin-top:35px;
+  font-size:13px;
+}
+</style>
 </head>
 
 <body>
 <div class="container">
 
+<header>
   <h1>💜 AyoubTaal</h1>
-  <p class="subtitle">Tu idioma, tus reglas.</p>
+  <p class="subtitle" id="subtitle">Tu idioma, tus reglas.</p>
+</header>
+
+<!-- TRADUCTOR -->
+<section class="page active" id="translator">
 
   <div class="buttons">
-    <button class="mode active" id="forward">
-      Cualquier idioma → Ayoubtaal
-    </button>
-    <button class="mode" id="reverse">
-      Ayoubtaal → Cualquier idioma
-    </button>
+    <button class="mode active" id="forward">Cualquier idioma → Ayoubtaal</button>
+    <button class="mode" id="reverse">Ayoubtaal → Cualquier idioma</button>
   </div>
 
   <h3 id="inputTitle">Escribe en cualquier idioma</h3>
@@ -188,106 +255,145 @@
   <div id="output"></div>
 
   <div class="actions">
-    <button onclick="copyText()">📋 Copiar</button>
-    <button class="clear" onclick="clearText()">🗑️ Borrar</button>
+    <button id="copy">📋 Copiar</button>
+    <button class="clear" id="clear">🗑️ Borrar</button>
+  </div>
+</section>
+
+<!-- APRENDER -->
+<section class="page" id="learning">
+
+  <h2 id="learnTitle">🎮 Aprender AyoubTaal</h2>
+  <p class="subtitle" id="learnSubtitle">¡Aprende jugando!</p>
+
+  <div class="stats">
+    <div class="stat">⭐ <span id="pointsLabel">Puntos</span>
+      <strong id="score">0</strong>
+    </div>
+    <div class="stat">🔥 <span id="streakLabel">Racha</span>
+      <strong id="streak">0</strong>
+    </div>
+    <div class="stat">📈 <span id="levelLabel">Nivel</span>
+      <strong id="level">1</strong>
+    </div>
   </div>
 
-  <!-- MODO APRENDIZAJE -->
-  <section class="learning">
+  <div class="panel">
+    <h3 id="alphabetTitle">🔤 Alfabeto AyoubTaal</h3>
+    <p class="subtitle" id="alphabetHint">Pulsa una letra para aprender su código.</p>
 
-    <h2>🎮 Aprender AyoubTaal</h2>
-    <p class="subtitle">¡Aprende jugando!</p>
+    <div class="grid" id="alphabetGrid"></div>
 
-    <div class="stats">
-      <div class="stat">
-        ⭐ Puntos
-        <strong id="score">0</strong>
-      </div>
-
-      <div class="stat">
-        🔥 Racha
-        <strong id="streak">0</strong>
-      </div>
-
-      <div class="stat">
-        📈 Nivel
-        <strong id="level">1</strong>
-      </div>
+    <div id="letterInfo" style="display:none;margin-top:18px">
+      <h3 id="selectedLetter" style="text-align:center"></h3>
+      <div class="code-display" id="selectedCode"></div>
     </div>
+  </div>
 
-    <h3 id="question">Preparando pregunta...</h3>
+  <div class="panel">
+    <h3 id="quizTitle">🧠 Practica tus conocimientos</h3>
+
+    <div id="question">Preparando pregunta...</div>
 
     <input
       id="answer"
       class="answer-input"
-      type="text"
       placeholder="Escribe tu respuesta..."
       autocomplete="off"
     >
 
-    <button class="quiz-button" id="checkAnswer">
-      Comprobar respuesta
-    </button>
+    <button class="quiz-button" id="check">Comprobar respuesta</button>
+    <p id="feedback"></p>
+    <button class="quiz-button" id="next">Siguiente pregunta →</button>
+  </div>
+</section>
 
-    <p id="quizFeedback"></p>
+<!-- AJUSTES -->
+<section class="page" id="settings">
 
-    <button class="quiz-button next-button" id="nextQuestion">
-      Siguiente pregunta →
-    </button>
+  <h2 id="settingsTitle">⚙️ Ajustes</h2>
 
-  </section>
+  <div class="panel">
+    <label class="setting-label" id="languageLabel">🌐 Idioma</label>
+    <select id="language">
+      <option value="es">🇪🇸 Español</option>
+      <option value="ar">🇲🇦 العربية</option>
+      <option value="nl">🇳🇱 Nederlands</option>
+    </select>
+
+    <label class="setting-label" id="themeLabel">🎨 Color de la aplicación</label>
+    <select id="theme">
+      <option value="purple">💜 Morado</option>
+      <option value="white">🤍 Blanco</option>
+    </select>
+  </div>
 
   <footer>AyoubTaal © 2026</footer>
+</section>
+
 </div>
 
+<!-- NAVEGACIÓN -->
+<nav class="bottom-nav">
+  <button class="nav-button active" data-page="translator" id="navTranslator">🌐 Traductor</button>
+  <button class="nav-button" data-page="learning" id="navLearning">🎮 Aprender</button>
+  <button class="nav-button" data-page="settings" id="navSettings">⚙️ Ajustes</button>
+</nav>
+
 <script>
+// =================================
+// ALFABETO AYOUbTAAL
+// =================================
+
 const letters = [
-  ["A", "B", "C", "D", "E"],
-  ["F", "G", "H", "I", "J"],
-  ["L", "M", "N", "O", "P"],
-  ["Q", "R", "S", "T", "U"],
-  ["V", "W", "X", "Y", "Z"]
+  ["A","B","C","D","E"],
+  ["F","G","H","I","J"],
+  ["L","M","N","O","P"],
+  ["Q","R","S","T","U"],
+  ["V","W","X","Y","Z"]
 ];
 
 const codes = {};
 
-letters.forEach((row, r) => {
-  row.forEach((letter, c) => {
-    codes[letter] =
-      ".".repeat(r + 1) + " " +
-      ".".repeat(c + 1);
+letters.forEach((row,r)=>{
+  row.forEach((letter,c)=>{
+    codes[letter] = ".".repeat(r+1)+" "+".".repeat(c+1);
   });
 });
 
-// C y K comparten casilla.
-codes["K"] = codes["C"];
+codes.K = codes.C;
 
 const reverseCodes = {};
 
-Object.keys(codes).forEach(letter => {
-  if (!reverseCodes[codes[letter]]) {
+Object.keys(codes).forEach(letter=>{
+  if(!reverseCodes[codes[letter]]){
     reverseCodes[codes[letter]] = letter;
   }
 });
 
-// Separador oficial entre palabras.
+const alphabet = Object.keys(codes).filter(letter=>letter!=="K");
+
 const WORD_SEPARATOR = " /       / ";
+
+// =================================
+// TRADUCTOR
+// =================================
 
 let direction = "forward";
 
 const input = document.getElementById("input");
 const output = document.getElementById("output");
 
-function encode(text) {
+function encode(text){
   return text.toUpperCase()
     .trim()
     .split(/\s+/)
-    .map(word => {
-      return [...word].map(char => {
-        if (char === "Ñ") return "[Ñ]";
+    .map(word=>{
+      return [...word].map(char=>{
+        if(char==="Ñ") return "[Ñ]";
 
         const normalized = char.normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "");
+          .replace(/[\u0300-\u036f]/g,"");
 
         return codes[normalized] || char;
       }).join(" / ");
@@ -295,13 +401,25 @@ function encode(text) {
     .join(WORD_SEPARATOR);
 }
 
-function decode(text) {
+// Acepta códigos con barras o sin barras.
+function normalizeCode(token){
+  return token
+    .trim()
+    .replace(/^\/+|\/+$/g,"")
+    .trim()
+    .replace(/\s+/g," ");
+}
+
+function decode(text){
   return text.trim()
-    .split(WORD_SEPARATOR)
-    .map(word => {
-      return word.split(/\s*\/\s*/)
-        .map(token => {
-          if (token === "[Ñ]") return "Ñ";
+    .split(/\s*\/\s{3,}\s*\//)
+    .map(word=>{
+      return word.split("/")
+        .map(token=>{
+          token = normalizeCode(token);
+
+          if(token==="[Ñ]") return "Ñ";
+
           return reverseCodes[token] || token;
         })
         .join("");
@@ -309,209 +427,380 @@ function decode(text) {
     .join(" ");
 }
 
-function translate() {
+function translate(){
   const text = input.value;
 
-  if (!text.trim()) {
-    output.textContent = "";
-    return;
-  }
-
-  output.textContent =
-    direction === "forward"
+  output.textContent = !text.trim()
+    ? ""
+    : direction==="forward"
       ? encode(text)
       : decode(text);
 }
 
-input.addEventListener("input", translate);
+input.addEventListener("input",translate);
 
-document.getElementById("forward").onclick = () => {
-  direction = "forward";
-
+document.getElementById("forward").onclick=()=>{
+  direction="forward";
   document.getElementById("forward").classList.add("active");
   document.getElementById("reverse").classList.remove("active");
-
-  document.getElementById("inputTitle").textContent =
-    "Escribe en cualquier idioma";
-
-  document.getElementById("outputTitle").textContent =
-    "Traducción Ayoubtaal";
-
-  input.placeholder = "Escribe aquí...";
   translate();
+  updateTranslatorLabels();
 };
 
-document.getElementById("reverse").onclick = () => {
-  direction = "reverse";
-
+document.getElementById("reverse").onclick=()=>{
+  direction="reverse";
   document.getElementById("reverse").classList.add("active");
   document.getElementById("forward").classList.remove("active");
-
-  document.getElementById("inputTitle").textContent =
-    "Escribe en Ayoubtaal";
-
-  document.getElementById("outputTitle").textContent =
-    "Resultado en letras latinas";
-
-  input.placeholder = "Escribe en Ayoubtaal...";
   translate();
+  updateTranslatorLabels();
 };
 
-function copyText() {
-  if (output.textContent) {
+document.getElementById("copy").onclick=()=>{
+  if(output.textContent){
     navigator.clipboard.writeText(output.textContent);
   }
-}
+};
 
-function clearText() {
-  input.value = "";
-  output.textContent = "";
-}
+document.getElementById("clear").onclick=()=>{
+  input.value="";
+  output.textContent="";
+};
 
 // =================================
-// SISTEMA DE APRENDIZAJE
+// PESTAÑAS
 // =================================
 
-let score = 0;
-let streak = 0;
-let currentQuestion = null;
-let answered = false;
+document.querySelectorAll(".nav-button").forEach(button=>{
+  button.onclick=()=>{
+    document.querySelectorAll(".page").forEach(page=>{
+      page.classList.remove("active");
+    });
 
-const alphabet = Object.keys(codes).filter(
-  letter => letter !== "K"
-);
+    document.querySelectorAll(".nav-button").forEach(nav=>{
+      nav.classList.remove("active");
+    });
 
-const questionElement = document.getElementById("question");
-const answerElement = document.getElementById("answer");
-const feedbackElement = document.getElementById("quizFeedback");
+    document.getElementById(button.dataset.page).classList.add("active");
+    button.classList.add("active");
+  };
+});
 
-function updateStats() {
-  document.getElementById("score").textContent = score;
-  document.getElementById("streak").textContent = streak;
+// =================================
+// CUADRÍCULA DE 25 CARACTERES
+// =================================
 
-  let level = 1;
+const alphabetGrid = document.getElementById("alphabetGrid");
 
-  if (score >= 10) level = 3;
-  else if (score >= 5) level = 2;
+letters.flat().forEach(letter=>{
+  const button=document.createElement("button");
+  button.className="letter";
+  button.textContent=letter==="C" ? "C/K" : letter;
 
-  document.getElementById("level").textContent = level;
+  button.onclick=()=>{
+    document.querySelectorAll(".letter").forEach(item=>{
+      item.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+    document.getElementById("letterInfo").style.display="block";
+    document.getElementById("selectedLetter").textContent=
+      letter==="C" ? "Letra C / K" : "Letra "+letter;
+
+    document.getElementById("selectedCode").textContent=codes[letter];
+  };
+
+  alphabetGrid.appendChild(button);
+});
+
+// =================================
+// APRENDIZAJE
+// =================================
+
+let score=0;
+let streak=0;
+let currentQuestion=null;
+let answered=false;
+
+const answer=document.getElementById("answer");
+const question=document.getElementById("question");
+const feedback=document.getElementById("feedback");
+
+function updateStats(){
+  document.getElementById("score").textContent=score;
+  document.getElementById("streak").textContent=streak;
+
+  let level=1;
+  if(score>=10) level=3;
+  else if(score>=5) level=2;
+
+  document.getElementById("level").textContent=level;
 }
 
-function getAvailableLetters() {
-  const level = Number(
-    document.getElementById("level").textContent
-  );
+function availableLetters(){
+  const level=Number(document.getElementById("level").textContent);
 
-  if (level === 1) {
-    return alphabet.slice(0, 5);
-  }
-
-  if (level === 2) {
-    return alphabet.slice(0, 10);
-  }
+  if(level===1) return alphabet.slice(0,5);
+  if(level===2) return alphabet.slice(0,10);
 
   return alphabet;
 }
 
-function newQuestion() {
-  answered = false;
+function newQuestion(){
+  answered=false;
+  answer.disabled=false;
+  answer.value="";
+  feedback.textContent="";
 
-  answerElement.value = "";
-  feedbackElement.textContent = "";
-  answerElement.disabled = false;
+  const available=availableLetters();
+  const letter=available[Math.floor(Math.random()*available.length)];
 
-  const available = getAvailableLetters();
+  if(Math.random()<0.5){
+    currentQuestion={type:"letter",answer:letter};
 
-  const letter = available[
-    Math.floor(Math.random() * available.length)
-  ];
+    question.textContent=
+      "¿Qué letra representa este código?\n\n"+codes[letter];
 
-  const askForLetter = Math.random() < 0.5;
+    answer.placeholder="Escribe la letra...";
+  }else{
+    currentQuestion={type:"code",answer:codes[letter]};
 
-  if (askForLetter) {
-    currentQuestion = {
-      answer: letter,
-      type: "letter"
-    };
+    question.textContent=
+      "¿Cuál es el código de la letra "+letter+"?";
 
-    questionElement.textContent =
-      "¿Qué letra representa este código?\n\n" +
-      codes[letter];
-
-    answerElement.placeholder = "Escribe la letra...";
-  } else {
-    currentQuestion = {
-      answer: codes[letter],
-      type: "code"
-    };
-
-    questionElement.textContent =
-      "¿Cuál es el código de la letra " + letter + "?";
-
-    answerElement.placeholder = "Escribe el código...";
+    answer.placeholder="Escribe el código...";
   }
-
-  answerElement.focus();
 }
 
-function checkAnswer() {
-  if (answered) return;
+function checkAnswer(){
+  if(answered) return;
 
-  const userAnswer = answerElement.value.trim();
-
-  if (!userAnswer) {
-    feedbackElement.textContent = "Escribe una respuesta primero.";
-    feedbackElement.style.color = "#facc15";
+  if(!answer.value.trim()){
+    feedback.textContent="Escribe una respuesta primero.";
+    feedback.style.color="#eab308";
     return;
   }
 
-  answered = true;
-  answerElement.disabled = true;
+  answered=true;
+  answer.disabled=true;
 
-  let correct = false;
+  let correct=false;
 
-  if (currentQuestion.type === "letter") {
-    correct = userAnswer.toUpperCase() === currentQuestion.answer;
-  } else {
-    correct = userAnswer === currentQuestion.answer;
+  if(currentQuestion.type==="letter"){
+    correct=answer.value.trim().toUpperCase()===currentQuestion.answer;
+  }else{
+    correct=normalizeCode(answer.value)===currentQuestion.answer;
   }
 
-  if (correct) {
+  if(correct){
     score++;
     streak++;
-
-    feedbackElement.textContent = "¡Correcto! 🎉 +1 punto";
-    feedbackElement.style.color = "#4ade80";
-  } else {
-    streak = 0;
-
-    feedbackElement.textContent =
-      "¡Casi! La respuesta era: " +
-      currentQuestion.answer;
-
-    feedbackElement.style.color = "#f87171";
+    feedback.textContent="¡Correcto! 🎉 +1 punto";
+    feedback.style.color="#22c55e";
+  }else{
+    streak=0;
+    feedback.textContent="¡Casi! La respuesta era: "+currentQuestion.answer;
+    feedback.style.color="#ef4444";
   }
 
   updateStats();
 }
 
-document.getElementById("checkAnswer").onclick = checkAnswer;
+document.getElementById("check").onclick=checkAnswer;
+document.getElementById("next").onclick=newQuestion;
 
-document.getElementById("nextQuestion").onclick = newQuestion;
-
-answerElement.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    if (!answered) {
-      checkAnswer();
-    } else {
-      newQuestion();
-    }
+answer.addEventListener("keydown",event=>{
+  if(event.key==="Enter"){
+    if(answered) newQuestion();
+    else checkAnswer();
   }
 });
 
 updateStats();
 newQuestion();
 
+// =================================
+// IDIOMAS
+// =================================
+
+const translations={
+  es:{
+    subtitle:"Tu idioma, tus reglas.",
+    translator:"🌐 Traductor",
+    learning:"🎮 Aprender",
+    settings:"⚙️ Ajustes",
+    forward:"Cualquier idioma → Ayoubtaal",
+    reverse:"Ayoubtaal → Cualquier idioma",
+    inputTitle:"Escribe en cualquier idioma",
+    outputTitle:"Traducción Ayoubtaal",
+    inputReverse:"Escribe en Ayoubtaal",
+    outputReverse:"Resultado en letras latinas",
+    copy:"📋 Copiar",
+    clear:"🗑️ Borrar",
+    learnTitle:"🎮 Aprender AyoubTaal",
+    learnSubtitle:"¡Aprende jugando!",
+    points:"Puntos",
+    streak:"Racha",
+    level:"Nivel",
+    alphabet:"🔤 Alfabeto AyoubTaal",
+    alphabetHint:"Pulsa una letra para aprender su código.",
+    quiz:"🧠 Practica tus conocimientos",
+    settingsTitle:"⚙️ Ajustes",
+    language:"🌐 Idioma",
+    theme:"🎨 Color de la aplicación",
+    purple:"💜 Morado",
+    white:"🤍 Blanco",
+    questionLetter:"¿Qué letra representa este código?",
+    questionCode:"¿Cuál es el código de la letra ",
+    letterPlaceholder:"Escribe la letra...",
+    codePlaceholder:"Escribe el código...",
+    check:"Comprobar respuesta",
+    next:"Siguiente pregunta →",
+    empty:"Escribe una respuesta primero.",
+    correct:"¡Correcto! 🎉 +1 punto",
+    wrong:"¡Casi! La respuesta era: "
+  },
+  ar:{
+    subtitle:"لغتك، قواعدك.",
+    translator:"🌐 الترجمة",
+    learning:"🎮 التعلم",
+    settings:"⚙️ الإعدادات",
+    forward:"أي لغة → أيوبتال",
+    reverse:"أيوبتال → أي لغة",
+    inputTitle:"اكتب بأي لغة",
+    outputTitle:"ترجمة أيوبتال",
+    inputReverse:"اكتب بأيوبتال",
+    outputReverse:"النتيجة بالحروف",
+    copy:"📋 نسخ",
+    clear:"🗑️ مسح",
+    learnTitle:"🎮 تعلم أيوبتال",
+    learnSubtitle:"تعلم من خلال اللعب!",
+    points:"النقاط",
+    streak:"التتابع",
+    level:"المستوى",
+    alphabet:"🔤 أبجدية أيوبتال",
+    alphabetHint:"اضغط على حرف لتعلم رمزه.",
+    quiz:"🧠 اختبر معلوماتك",
+    settingsTitle:"⚙️ الإعدادات",
+    language:"🌐 اللغة",
+    theme:"🎨 لون التطبيق",
+    purple:"💜 بنفسجي",
+    white:"🤍 أبيض",
+    questionLetter:"ما الحرف الذي يمثله هذا الرمز؟",
+    questionCode:"ما رمز الحرف ",
+    letterPlaceholder:"اكتب الحرف...",
+    codePlaceholder:"اكتب الرمز...",
+    check:"تحقق من الإجابة",
+    next:"السؤال التالي ←",
+    empty:"اكتب إجابة أولاً.",
+    correct:"إجابة صحيحة! 🎉 +1",
+    wrong:"حاول مرة أخرى! الإجابة هي: "
+  },
+  nl:{
+    subtitle:"Jouw taal, jouw regels.",
+    translator:"🌐 Vertaler",
+    learning:"🎮 Leren",
+    settings:"⚙️ Instellingen",
+    forward:"Elke taal → Ayoubtaal",
+    reverse:"Ayoubtaal → Elke taal",
+    inputTitle:"Schrijf in een taal",
+    outputTitle:"Ayoubtaal vertaling",
+    inputReverse:"Schrijf in Ayoubtaal",
+    outputReverse:"Resultaat in letters",
+    copy:"📋 Kopiëren",
+    clear:"🗑️ Wissen",
+    learnTitle:"🎮 AyoubTaal leren",
+    learnSubtitle:"Leer door te spelen!",
+    points:"Punten",
+    streak:"Reeks",
+    level:"Niveau",
+    alphabet:"🔤 AyoubTaal alfabet",
+    alphabetHint:"Druk op een letter om de code te leren.",
+    quiz:"🧠 Test je kennis",
+    settingsTitle:"⚙️ Instellingen",
+    language:"🌐 Taal",
+    theme:"🎨 Appkleur",
+    purple:"💜 Paars",
+    white:"🤍 Wit",
+    questionLetter:"Welke letter hoort bij deze code?",
+    questionCode:"Wat is de code van de letter ",
+    letterPlaceholder:"Schrijf de letter...",
+    codePlaceholder:"Schrijf de code...",
+    check:"Antwoord controleren",
+    next:"Volgende vraag →",
+    empty:"Schrijf eerst een antwoord.",
+    correct:"Correct! 🎉 +1 punt",
+    wrong:"Bijna! Het antwoord was: "
+  }
+};
+
+let currentLanguage="es";
+
+function updateTranslatorLabels(){
+  const t=translations[currentLanguage];
+
+  document.getElementById("forward").textContent=t.forward;
+  document.getElementById("reverse").textContent=t.reverse;
+
+  document.getElementById("inputTitle").textContent=
+    direction==="forward" ? t.inputTitle : t.inputReverse;
+
+  document.getElementById("outputTitle").textContent=
+    direction==="forward" ? t.outputTitle : t.outputReverse;
+
+  document.getElementById("input").placeholder=t.inputTitle;
+}
+
+function updateLanguage(){
+  currentLanguage=document.getElementById("language").value;
+  const t=translations[currentLanguage];
+
+  document.documentElement.lang=currentLanguage;
+  document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
+
+  document.getElementById("subtitle").textContent=t.subtitle;
+  document.getElementById("navTranslator").textContent=t.translator;
+  document.getElementById("navLearning").textContent=t.learning;
+  document.getElementById("navSettings").textContent=t.settings;
+
+  document.getElementById("copy").textContent=t.copy;
+  document.getElementById("clear").textContent=t.clear;
+
+  document.getElementById("learnTitle").textContent=t.learnTitle;
+  document.getElementById("learnSubtitle").textContent=t.learnSubtitle;
+  document.getElementById("pointsLabel").textContent=t.points;
+  document.getElementById("streakLabel").textContent=t.streak;
+  document.getElementById("levelLabel").textContent=t.level;
+
+  document.getElementById("alphabetTitle").textContent=t.alphabet;
+  document.getElementById("alphabetHint").textContent=t.alphabetHint;
+  document.getElementById("quizTitle").textContent=t.quiz;
+
+  document.getElementById("settingsTitle").textContent=t.settingsTitle;
+  document.getElementById("languageLabel").textContent=t.language;
+  document.getElementById("themeLabel").textContent=t.theme;
+
+  document.querySelector('#theme option[value="purple"]').textContent=t.purple;
+  document.querySelector('#theme option[value="white"]').textContent=t.white;
+
+  document.getElementById("check").textContent=t.check;
+  document.getElementById("next").textContent=t.next;
+
+  updateTranslatorLabels();
+  newQuestion();
+}
+
+document.getElementById("language").addEventListener("change",updateLanguage);
+
+// =================================
+// TEMA MORADO / BLANCO
+// =================================
+
+document.getElementById("theme").addEventListener("change",event=>{
+  document.body.classList.toggle("white",event.target.value==="white");
+});
+
+updateLanguage();
 </script>
 
 </body>
