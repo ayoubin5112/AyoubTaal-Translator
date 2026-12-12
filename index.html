@@ -9,9 +9,7 @@
   <title>AyoubTaal</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -37,7 +35,7 @@
       color: #aaa;
     }
 
-    .buttons {
+    .buttons, .actions {
       display: flex;
       gap: 10px;
       margin: 25px 0;
@@ -73,9 +71,7 @@
       resize: vertical;
     }
 
-    h3 {
-      color: #60a5fa;
-    }
+    h3 { color: #60a5fa; }
 
     #output {
       min-height: 100px;
@@ -85,12 +81,6 @@
       border-radius: 12px;
       overflow-wrap: anywhere;
       white-space: pre-wrap;
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 15px;
     }
 
     .actions button {
@@ -122,18 +112,15 @@
     <button class="mode active" id="forward">
       Cualquier idioma → Ayoubtaal
     </button>
-
     <button class="mode" id="reverse">
       Ayoubtaal → Cualquier idioma
     </button>
   </div>
 
   <h3 id="inputTitle">Escribe en cualquier idioma</h3>
-
   <textarea id="input" placeholder="Escribe aquí..."></textarea>
 
   <h3 id="outputTitle">Traducción Ayoubtaal</h3>
-
   <div id="output"></div>
 
   <div class="actions">
@@ -141,10 +128,7 @@
     <button class="clear" onclick="clearText()">🗑️ Borrar</button>
   </div>
 
-  <footer>
-    AyoubTaal © 2026
-  </footer>
-
+  <footer>AyoubTaal © 2026</footer>
 </div>
 
 <script>
@@ -177,6 +161,9 @@ Object.keys(codes).forEach(letter => {
   }
 });
 
+// Separador oficial entre palabras.
+const WORD_SEPARATOR = " /       / ";
+
 let direction = "forward";
 
 const input = document.getElementById("input");
@@ -184,6 +171,7 @@ const output = document.getElementById("output");
 
 function encode(text) {
   return text.toUpperCase()
+    .trim()
     .split(/\s+/)
     .map(word => {
       return [...word].map(char => {
@@ -195,16 +183,16 @@ function encode(text) {
         return codes[normalized] || char;
       }).join(" / ");
     })
-    .join("   ");
+    .join(WORD_SEPARATOR);
 }
 
 function decode(text) {
-  return text.trim().split(/\s{3,}/)
+  return text.trim()
+    .split(/\s*\/\s*\.+\s*\/\s*/)
     .map(word => {
       return word.split(/\s*\/\s*/)
         .map(token => {
           if (token === "[Ñ]") return "Ñ";
-
           return reverseCodes[token] || token;
         })
         .join("");
@@ -220,11 +208,10 @@ function translate() {
     return;
   }
 
-  if (direction === "forward") {
-    output.textContent = encode(text);
-  } else {
-    output.textContent = decode(text);
-  }
+  output.textContent =
+    direction === "forward"
+      ? encode(text)
+      : decode(text);
 }
 
 input.addEventListener("input", translate);
@@ -262,10 +249,8 @@ document.getElementById("reverse").onclick = () => {
 };
 
 function copyText() {
-  const text = output.textContent;
-
-  if (text) {
-    navigator.clipboard.writeText(text);
+  if (output.textContent) {
+    navigator.clipboard.writeText(output.textContent);
   }
 }
 
