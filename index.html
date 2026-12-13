@@ -12,223 +12,103 @@
 *{box-sizing:border-box}
 
 :root{
-  --bg:#050505;
-  --panel:#151515;
-  --card:#25202d;
-  --text:white;
-  --muted:#aaa;
-  --primary:#9333ea;
-  --secondary:#a855f7;
-  --border:#444;
+--bg:#050505;--panel:#151515;--card:#25202d;
+--text:white;--muted:#aaa;--primary:#9333ea;
+--secondary:#a855f7;--border:#444;
 }
 
 body.white{
-  --bg:#f5f3fa;
-  --panel:#ffffff;
-  --card:#eee8f7;
-  --text:#21172b;
-  --muted:#665c70;
-  --primary:#9333ea;
-  --secondary:#7e22ce;
-  --border:#d5c9e2;
+--bg:#f5f3fa;--panel:#fff;--card:#eee8f7;
+--text:#21172b;--muted:#665c70;--border:#d5c9e2;
 }
 
 body{
-  margin:0;
-  padding:18px 16px 95px;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  transition:.2s;
+margin:0;padding:18px 16px 95px;
+background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;transition:.2s;
 }
 
 .container{max-width:650px;margin:auto}
-
-h1{
-  text-align:center;
-  color:var(--secondary);
-  font-size:32px;
-  margin-bottom:5px;
-}
-
-.subtitle{
-  text-align:center;
-  color:var(--muted);
-}
-
+h1{text-align:center;color:var(--secondary);font-size:32px}
+.subtitle{text-align:center;color:var(--muted)}
 h3{color:var(--secondary)}
 
 textarea,.answer-input{
-  width:100%;
-  background:var(--panel);
-  color:var(--text);
-  border:2px solid var(--border);
-  border-radius:12px;
-  padding:14px;
-  font-size:17px;
+width:100%;background:var(--panel);color:var(--text);
+border:2px solid var(--border);border-radius:12px;
+padding:14px;font-size:17px;
 }
-
 textarea{min-height:130px;resize:vertical}
 
 #output{
-  min-height:100px;
-  padding:15px;
-  background:var(--panel);
-  border:2px solid var(--primary);
-  border-radius:12px;
-  overflow-wrap:anywhere;
-  white-space:pre-wrap;
+min-height:100px;padding:15px;background:var(--panel);
+border:2px solid var(--primary);border-radius:12px;
+overflow-wrap:anywhere;white-space:pre-wrap;
 }
 
 button,select{
-  border:0;
-  border-radius:10px;
-  padding:13px;
-  font-weight:bold;
-  cursor:pointer;
+border:0;border-radius:10px;padding:13px;
+font-weight:bold;cursor:pointer;
 }
-
 button{background:var(--primary);color:white}
-
 button:disabled{opacity:.5}
-
-.mode{
-  flex:1;
-  background:var(--card);
-  color:var(--text);
-}
-
+.mode{flex:1;background:var(--card);color:var(--text)}
 .mode.active{background:var(--primary);color:white}
-
-.buttons,.actions{
-  display:flex;
-  gap:9px;
-  margin:20px 0;
-}
-
+.buttons,.actions{display:flex;gap:9px;margin:20px 0}
 .actions button{flex:1}
-
 .clear{background:#6d28d9}
-
 .page{display:none}
 .page.active{display:block}
-
 .panel{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:17px;
-  margin-top:18px;
+background:var(--panel);border:1px solid var(--border);
+border-radius:15px;padding:17px;margin-top:18px;
 }
-
 .bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  display:flex;
-  justify-content:space-around;
-  background:var(--panel);
-  border-top:1px solid var(--border);
-  padding:10px 5px;
-  z-index:10;
+position:fixed;bottom:0;left:0;width:100%;
+display:flex;justify-content:space-around;
+background:var(--panel);border-top:1px solid var(--border);
+padding:10px 5px;z-index:10;
 }
-
-.nav-button{
-  background:transparent;
-  color:var(--muted);
-  padding:9px 12px;
-  font-size:13px;
-}
-
+.nav-button{background:transparent;color:var(--muted);padding:9px 12px;font-size:13px}
 .nav-button.active{color:var(--secondary)}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:8px;
-  margin-top:15px;
-}
-
-.letter{
-  background:var(--card);
-  color:var(--text);
-  min-height:58px;
-  font-size:17px;
-  border:1px solid var(--border);
-}
-
-.letter.selected{
-  background:var(--primary);
-  color:white;
-}
-
-.code-display{
-  background:var(--card);
-  padding:15px;
-  border-radius:10px;
-  text-align:center;
-  font-size:22px;
-  overflow-wrap:anywhere;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  text-align:center;
-  margin:18px 0;
-}
-
-.stat{
-  background:var(--card);
-  border-radius:10px;
-  padding:12px 4px;
-}
-
-.stat strong{
-  display:block;
-  color:var(--secondary);
-  font-size:23px;
-  margin-top:6px;
-}
-
-#question{
-  text-align:center;
-  font-size:21px;
-  white-space:pre-line;
-  overflow-wrap:anywhere;
-  margin:25px 0;
-}
-
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:15px}
+.letter{background:var(--card);color:var(--text);min-height:58px;font-size:17px;border:1px solid var(--border)}
+.letter.selected{background:var(--primary);color:white}
+.code-display{background:var(--card);padding:15px;border-radius:10px;text-align:center;font-size:22px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:18px 0}
+.stat{background:var(--card);border-radius:10px;padding:12px 4px}
+.stat strong{display:block;color:var(--secondary);font-size:23px;margin-top:6px}
+#question{text-align:center;font-size:21px;white-space:pre-line;overflow-wrap:anywhere;margin:25px 0}
 .quiz-button{width:100%;margin-top:12px}
+#feedback{min-height:25px;text-align:center;font-weight:bold}
+.setting-label{display:block;margin:18px 0 8px;color:var(--secondary);font-weight:bold}
+select{width:100%;background:var(--card);color:var(--text);border:1px solid var(--border)}
+footer{text-align:center;color:var(--muted);margin-top:35px;font-size:13px}
 
-#feedback{
-  min-height:25px;
-  text-align:center;
-  font-weight:bold;
+/* EASTER EGG */
+.secret-trigger{
+display:block;margin:22px auto 0;
+width:43px;height:43px;border-radius:50%;
+background:var(--card);color:var(--muted);
+border:1px solid var(--border);font-size:19px;
 }
+.secret-trigger:active{transform:scale(.9)}
 
-.setting-label{
-  display:block;
-  margin:18px 0 8px;
-  color:var(--secondary);
-  font-weight:bold;
+#secretPage{
+position:fixed;inset:0;z-index:100;
+background:radial-gradient(circle at center,#321052,#08040e 75%);
+display:none;align-items:center;justify-content:center;
+padding:24px;text-align:center;
 }
-
-select{
-  width:100%;
-  background:var(--card);
-  color:var(--text);
-  border:1px solid var(--border);
-}
-
-footer{
-  text-align:center;
-  color:var(--muted);
-  margin-top:35px;
-  font-size:13px;
-}
+#secretPage.show{display:flex;animation:secretFade .8s ease}
+.secret-content{max-width:480px;animation:secretRise 1s ease}
+.secret-symbol{font-size:65px;animation:secretGlow 2s infinite alternate}
+.secret-title{font-size:30px;color:#d8a5ff;margin:20px 0}
+.secret-message{font-size:19px;line-height:1.7;color:white}
+.secret-close{margin-top:30px;background:#9333ea;padding:14px 28px}
+@keyframes secretFade{from{opacity:0}to{opacity:1}}
+@keyframes secretRise{from{transform:translateY(25px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes secretGlow{from{filter:drop-shadow(0 0 5px #9333ea)}to{filter:drop-shadow(0 0 25px #d8a5ff)}}
 </style>
 </head>
 
@@ -236,572 +116,373 @@ footer{
 <div class="container">
 
 <header>
-  <h1>💜 AyoubTaal</h1>
-  <p class="subtitle" id="subtitle">Tu idioma, tus reglas.</p>
+<h1>💜 AyoubTaal</h1>
+<p class="subtitle" id="subtitle">Tu idioma, tus reglas.</p>
 </header>
 
-<!-- TRADUCTOR -->
 <section class="page active" id="translator">
-
-  <div class="buttons">
-    <button class="mode active" id="forward">Cualquier idioma → Ayoubtaal</button>
-    <button class="mode" id="reverse">Ayoubtaal → Cualquier idioma</button>
-  </div>
-
-  <h3 id="inputTitle">Escribe en cualquier idioma</h3>
-  <textarea id="input" placeholder="Escribe aquí..."></textarea>
-
-  <h3 id="outputTitle">Traducción Ayoubtaal</h3>
-  <div id="output"></div>
-
-  <div class="actions">
-    <button id="copy">📋 Copiar</button>
-    <button class="clear" id="clear">🗑️ Borrar</button>
-  </div>
+<div class="buttons">
+<button class="mode active" id="forward">Cualquier idioma → Ayoubtaal</button>
+<button class="mode" id="reverse">Ayoubtaal → Cualquier idioma</button>
+</div>
+<h3 id="inputTitle">Escribe en cualquier idioma</h3>
+<textarea id="input" placeholder="Escribe aquí..."></textarea>
+<h3 id="outputTitle">Traducción Ayoubtaal</h3>
+<div id="output"></div>
+<div class="actions">
+<button id="copy">📋 Copiar</button>
+<button class="clear" id="clear">🗑️ Borrar</button>
+</div>
 </section>
 
-<!-- APRENDER -->
 <section class="page" id="learning">
-
-  <h2 id="learnTitle">🎮 Aprender AyoubTaal</h2>
-  <p class="subtitle" id="learnSubtitle">¡Aprende jugando!</p>
-
-  <div class="stats">
-    <div class="stat">⭐ <span id="pointsLabel">Puntos</span>
-      <strong id="score">0</strong>
-    </div>
-    <div class="stat">🔥 <span id="streakLabel">Racha</span>
-      <strong id="streak">0</strong>
-    </div>
-    <div class="stat">📈 <span id="levelLabel">Nivel</span>
-      <strong id="level">1</strong>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h3 id="alphabetTitle">🔤 Alfabeto AyoubTaal</h3>
-    <p class="subtitle" id="alphabetHint">Pulsa una letra para aprender su código.</p>
-
-    <div class="grid" id="alphabetGrid"></div>
-
-    <div id="letterInfo" style="display:none;margin-top:18px">
-      <h3 id="selectedLetter" style="text-align:center"></h3>
-      <div class="code-display" id="selectedCode"></div>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h3 id="quizTitle">🧠 Practica tus conocimientos</h3>
-
-    <div id="question">Preparando pregunta...</div>
-
-    <input
-      id="answer"
-      class="answer-input"
-      placeholder="Escribe tu respuesta..."
-      autocomplete="off"
-    >
-
-    <button class="quiz-button" id="check">Comprobar respuesta</button>
-    <p id="feedback"></p>
-    <button class="quiz-button" id="next">Siguiente pregunta →</button>
-  </div>
+<h2 id="learnTitle">🎮 Aprender AyoubTaal</h2>
+<p class="subtitle" id="learnSubtitle">¡Aprende jugando!</p>
+<div class="stats">
+<div class="stat">⭐ <span id="pointsLabel">Puntos</span><strong id="score">0</strong></div>
+<div class="stat">🔥 <span id="streakLabel">Racha</span><strong id="streak">0</strong></div>
+<div class="stat">📈 <span id="levelLabel">Nivel</span><strong id="level">1</strong></div>
+</div>
+<div class="panel">
+<h3 id="alphabetTitle">🔤 Alfabeto AyoubTaal</h3>
+<p class="subtitle" id="alphabetHint">Pulsa una letra para aprender su código.</p>
+<div class="grid" id="alphabetGrid"></div>
+<div id="letterInfo" style="display:none;margin-top:18px">
+<h3 id="selectedLetter" style="text-align:center"></h3>
+<div class="code-display" id="selectedCode"></div>
+</div>
+</div>
+<div class="panel">
+<h3 id="quizTitle">🧠 Practica tus conocimientos</h3>
+<div id="question">Preparando pregunta...</div>
+<input id="answer" class="answer-input" placeholder="Escribe tu respuesta..." autocomplete="off">
+<button class="quiz-button" id="check">Comprobar respuesta</button>
+<p id="feedback"></p>
+<button class="quiz-button" id="next">Siguiente pregunta →</button>
+</div>
 </section>
 
-<!-- AJUSTES -->
 <section class="page" id="settings">
-
-  <h2 id="settingsTitle">⚙️ Ajustes</h2>
-
-  <div class="panel">
-    <label class="setting-label" id="languageLabel">🌐 Idioma</label>
-    <select id="language">
-      <option value="es">🇪🇸 Español</option>
-      <option value="ar">🇲🇦 العربية</option>
-      <option value="nl">🇳🇱 Nederlands</option>
-    </select>
-
-    <label class="setting-label" id="themeLabel">🎨 Color de la aplicación</label>
-    <select id="theme">
-      <option value="purple">💜 Morado</option>
-      <option value="white">🤍 Blanco</option>
-    </select>
-  </div>
-
-  <footer>AyoubTaal © 2026</footer>
-</section>
-
+<h2 id="settingsTitle">⚙️ Ajustes</h2>
+<div class="panel">
+<label class="setting-label" id="languageLabel">🌐 Idioma</label>
+<select id="language">
+<option value="es">🇪🇸 Español</option>
+<option value="ar">🇲🇦 العربية</option>
+<option value="nl">🇳🇱 Nederlands</option>
+</select>
+<label class="setting-label" id="themeLabel">🎨 Color de la aplicación</label>
+<select id="theme">
+<option value="purple">💜 Morado</option>
+<option value="white">🤍 Blanco</option>
+</select>
 </div>
 
-<!-- NAVEGACIÓN -->
+<footer>AyoubTaal © 2026</footer>
+
+<!-- BOTÓN SECRETO -->
+<button class="secret-trigger" id="secretTrigger" aria-label="Ayuda">?</button>
+</section>
+</div>
+
 <nav class="bottom-nav">
-  <button class="nav-button active" data-page="translator" id="navTranslator">🌐 Traductor</button>
-  <button class="nav-button" data-page="learning" id="navLearning">🎮 Aprender</button>
-  <button class="nav-button" data-page="settings" id="navSettings">⚙️ Ajustes</button>
+<button class="nav-button active" data-page="translator" id="navTranslator">🌐 Traductor</button>
+<button class="nav-button" data-page="learning" id="navLearning">🎮 Aprender</button>
+<button class="nav-button" data-page="settings" id="navSettings">⚙️ Ajustes</button>
 </nav>
 
-<script>
-// =================================
-// ALFABETO AYOUbTAAL
-// =================================
+<!-- MENSAJE SECRETO: NO REVELAR -->
+<div id="secretPage" role="dialog" aria-modal="true">
+<div class="secret-content">
+<div class="secret-symbol">💜</div>
+<h2 class="secret-title">🥚</h2>
+<div class="secret-message" id="secretMessage"></div>
+<button class="secret-close" id="secretClose">Continuar</button>
+</div>
+</div>
 
-const letters = [
-  ["A","B","C","D","E"],
-  ["F","G","H","I","J"],
-  ["L","M","N","O","P"],
-  ["Q","R","S","T","U"],
-  ["V","W","X","Y","Z"]
+<script>
+const letters=[
+["A","B","C","D","E"],
+["F","G","H","I","J"],
+["L","M","N","O","P"],
+["Q","R","S","T","U"],
+["V","W","X","Y","Z"]
 ];
 
-const codes = {};
-
+const codes={};
 letters.forEach((row,r)=>{
-  row.forEach((letter,c)=>{
-    codes[letter] = ".".repeat(r+1)+" "+".".repeat(c+1);
-  });
+row.forEach((letter,c)=>{
+codes[letter]=".".repeat(r+1)+" "+".".repeat(c+1);
 });
+});
+codes.K=codes.C;
 
-codes.K = codes.C;
-
-const reverseCodes = {};
-
+const reverseCodes={};
 Object.keys(codes).forEach(letter=>{
-  if(!reverseCodes[codes[letter]]){
-    reverseCodes[codes[letter]] = letter;
-  }
+if(!reverseCodes[codes[letter]]) reverseCodes[codes[letter]]=letter;
 });
 
-const alphabet = Object.keys(codes).filter(letter=>letter!=="K");
+const alphabet=Object.keys(codes).filter(letter=>letter!=="K");
+const WORD_SEPARATOR=" /       / ";
 
-const WORD_SEPARATOR = " /       / ";
-
-// =================================
-// TRADUCTOR
-// =================================
-
-let direction = "forward";
-
-const input = document.getElementById("input");
-const output = document.getElementById("output");
+let direction="forward";
+const input=document.getElementById("input");
+const output=document.getElementById("output");
 
 function encode(text){
-  return text.toUpperCase()
-    .trim()
-    .split(/\s+/)
-    .map(word=>{
-      return [...word].map(char=>{
-        if(char==="Ñ") return "[Ñ]";
-
-        const normalized = char.normalize("NFD")
-          .replace(/[\u0300-\u036f]/g,"");
-
-        return codes[normalized] || char;
-      }).join(" / ");
-    })
-    .join(WORD_SEPARATOR);
+return text.toUpperCase().trim().split(/\s+/).map(word=>
+[...word].map(char=>{
+if(char==="Ñ")return "[Ñ]";
+const normalized=char.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+return codes[normalized]||char;
+}).join(" / ")
+).join(WORD_SEPARATOR);
 }
 
-// Acepta códigos con barras o sin barras.
 function normalizeCode(token){
-  return token
-    .trim()
-    .replace(/^\/+|\/+$/g,"")
-    .trim()
-    .replace(/\s+/g," ");
+return token.trim().replace(/^\/+|\/+$/g,"").trim().replace(/\s+/g," ");
 }
 
 function decode(text){
-  return text.trim()
-    .split(/\s*\/\s{3,}\s*\//)
-    .map(word=>{
-      return word.split("/")
-        .map(token=>{
-          token = normalizeCode(token);
-
-          if(token==="[Ñ]") return "Ñ";
-
-          return reverseCodes[token] || token;
-        })
-        .join("");
-    })
-    .join(" ");
+return text.trim().split(/\s*\/\s{3,}\s*\//).map(word=>
+word.split("/").map(token=>{
+token=normalizeCode(token);
+if(token==="[Ñ]")return "Ñ";
+return reverseCodes[token]||token;
+}).join("")
+).join(" ");
 }
 
 function translate(){
-  const text = input.value;
-
-  output.textContent = !text.trim()
-    ? ""
-    : direction==="forward"
-      ? encode(text)
-      : decode(text);
+const text=input.value;
+output.textContent=!text.trim()?"":direction==="forward"?encode(text):decode(text);
 }
-
 input.addEventListener("input",translate);
 
 document.getElementById("forward").onclick=()=>{
-  direction="forward";
-  document.getElementById("forward").classList.add("active");
-  document.getElementById("reverse").classList.remove("active");
-  translate();
-  updateTranslatorLabels();
+direction="forward";
+document.getElementById("forward").classList.add("active");
+document.getElementById("reverse").classList.remove("active");
+translate();updateTranslatorLabels();
 };
-
 document.getElementById("reverse").onclick=()=>{
-  direction="reverse";
-  document.getElementById("reverse").classList.add("active");
-  document.getElementById("forward").classList.remove("active");
-  translate();
-  updateTranslatorLabels();
+direction="reverse";
+document.getElementById("reverse").classList.add("active");
+document.getElementById("forward").classList.remove("active");
+translate();updateTranslatorLabels();
 };
 
 document.getElementById("copy").onclick=()=>{
-  if(output.textContent){
-    navigator.clipboard.writeText(output.textContent);
-  }
+if(output.textContent)navigator.clipboard.writeText(output.textContent);
 };
-
 document.getElementById("clear").onclick=()=>{
-  input.value="";
-  output.textContent="";
+input.value="";output.textContent="";
 };
-
-// =================================
-// PESTAÑAS
-// =================================
 
 document.querySelectorAll(".nav-button").forEach(button=>{
-  button.onclick=()=>{
-    document.querySelectorAll(".page").forEach(page=>{
-      page.classList.remove("active");
-    });
-
-    document.querySelectorAll(".nav-button").forEach(nav=>{
-      nav.classList.remove("active");
-    });
-
-    document.getElementById(button.dataset.page).classList.add("active");
-    button.classList.add("active");
-  };
+button.onclick=()=>{
+document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+document.querySelectorAll(".nav-button").forEach(nav=>nav.classList.remove("active"));
+document.getElementById(button.dataset.page).classList.add("active");
+button.classList.add("active");
+};
 });
 
-// =================================
-// CUADRÍCULA DE 25 CARACTERES
-// =================================
-
-const alphabetGrid = document.getElementById("alphabetGrid");
-
+const alphabetGrid=document.getElementById("alphabetGrid");
 letters.flat().forEach(letter=>{
-  const button=document.createElement("button");
-  button.className="letter";
-  button.textContent=letter==="C" ? "C/K" : letter;
-
-  button.onclick=()=>{
-    document.querySelectorAll(".letter").forEach(item=>{
-      item.classList.remove("selected");
-    });
-
-    button.classList.add("selected");
-
-    document.getElementById("letterInfo").style.display="block";
-    document.getElementById("selectedLetter").textContent=
-      letter==="C" ? "Letra C / K" : "Letra "+letter;
-
-    document.getElementById("selectedCode").textContent=codes[letter];
-  };
-
-  alphabetGrid.appendChild(button);
+const button=document.createElement("button");
+button.className="letter";
+button.textContent=letter==="C"?"C/K":letter;
+button.onclick=()=>{
+document.querySelectorAll(".letter").forEach(item=>item.classList.remove("selected"));
+button.classList.add("selected");
+document.getElementById("letterInfo").style.display="block";
+document.getElementById("selectedLetter").textContent=letter==="C"?"Letra C / K":"Letra "+letter;
+document.getElementById("selectedCode").textContent=codes[letter];
+};
+alphabetGrid.appendChild(button);
 });
 
-// =================================
-// APRENDIZAJE
-// =================================
-
-let score=0;
-let streak=0;
-let currentQuestion=null;
-let answered=false;
-
+let score=0,streak=0,currentQuestion=null,answered=false;
 const answer=document.getElementById("answer");
 const question=document.getElementById("question");
 const feedback=document.getElementById("feedback");
 
 function updateStats(){
-  document.getElementById("score").textContent=score;
-  document.getElementById("streak").textContent=streak;
-
-  let level=1;
-  if(score>=10) level=3;
-  else if(score>=5) level=2;
-
-  document.getElementById("level").textContent=level;
+document.getElementById("score").textContent=score;
+document.getElementById("streak").textContent=streak;
+let level=score>=10?3:score>=5?2:1;
+document.getElementById("level").textContent=level;
 }
-
 function availableLetters(){
-  const level=Number(document.getElementById("level").textContent);
-
-  if(level===1) return alphabet.slice(0,5);
-  if(level===2) return alphabet.slice(0,10);
-
-  return alphabet;
+const level=Number(document.getElementById("level").textContent);
+return level===1?alphabet.slice(0,5):level===2?alphabet.slice(0,10):alphabet;
 }
-
 function newQuestion(){
-  answered=false;
-  answer.disabled=false;
-  answer.value="";
-  feedback.textContent="";
-
-  const available=availableLetters();
-  const letter=available[Math.floor(Math.random()*available.length)];
-
-  if(Math.random()<0.5){
-    currentQuestion={type:"letter",answer:letter};
-
-    question.textContent=
-      "¿Qué letra representa este código?\n\n"+codes[letter];
-
-    answer.placeholder="Escribe la letra...";
-  }else{
-    currentQuestion={type:"code",answer:codes[letter]};
-
-    question.textContent=
-      "¿Cuál es el código de la letra "+letter+"?";
-
-    answer.placeholder="Escribe el código...";
-  }
+answered=false;answer.disabled=false;answer.value="";feedback.textContent="";
+const available=availableLetters();
+const letter=available[Math.floor(Math.random()*available.length)];
+if(Math.random()<.5){
+currentQuestion={type:"letter",answer:letter};
+question.textContent="¿Qué letra representa este código?\n\n"+codes[letter];
+answer.placeholder="Escribe la letra...";
+}else{
+currentQuestion={type:"code",answer:codes[letter]};
+question.textContent="¿Cuál es el código de la letra "+letter+"?";
+answer.placeholder="Escribe el código...";
 }
-
+}
 function checkAnswer(){
-  if(answered) return;
-
-  if(!answer.value.trim()){
-    feedback.textContent="Escribe una respuesta primero.";
-    feedback.style.color="#eab308";
-    return;
-  }
-
-  answered=true;
-  answer.disabled=true;
-
-  let correct=false;
-
-  if(currentQuestion.type==="letter"){
-    correct=answer.value.trim().toUpperCase()===currentQuestion.answer;
-  }else{
-    correct=normalizeCode(answer.value)===currentQuestion.answer;
-  }
-
-  if(correct){
-    score++;
-    streak++;
-    feedback.textContent="¡Correcto! 🎉 +1 punto";
-    feedback.style.color="#22c55e";
-  }else{
-    streak=0;
-    feedback.textContent="¡Casi! La respuesta era: "+currentQuestion.answer;
-    feedback.style.color="#ef4444";
-  }
-
-  updateStats();
+if(answered)return;
+if(!answer.value.trim()){
+feedback.textContent="Escribe una respuesta primero.";
+feedback.style.color="#eab308";return;
 }
-
+answered=true;answer.disabled=true;
+let correct=currentQuestion.type==="letter"
+?answer.value.trim().toUpperCase()===currentQuestion.answer
+:normalizeCode(answer.value)===currentQuestion.answer;
+if(correct){
+score++;streak++;
+feedback.textContent="¡Correcto! 🎉 +1 punto";
+feedback.style.color="#22c55e";
+}else{
+streak=0;
+feedback.textContent="¡Casi! La respuesta era: "+currentQuestion.answer;
+feedback.style.color="#ef4444";
+}
+updateStats();
+}
 document.getElementById("check").onclick=checkAnswer;
 document.getElementById("next").onclick=newQuestion;
-
 answer.addEventListener("keydown",event=>{
-  if(event.key==="Enter"){
-    if(answered) newQuestion();
-    else checkAnswer();
-  }
+if(event.key==="Enter"){if(answered)newQuestion();else checkAnswer();}
 });
-
-updateStats();
-newQuestion();
-
-// =================================
-// IDIOMAS
-// =================================
+updateStats();newQuestion();
 
 const translations={
-  es:{
-    subtitle:"Tu idioma, tus reglas.",
-    translator:"🌐 Traductor",
-    learning:"🎮 Aprender",
-    settings:"⚙️ Ajustes",
-    forward:"Cualquier idioma → Ayoubtaal",
-    reverse:"Ayoubtaal → Cualquier idioma",
-    inputTitle:"Escribe en cualquier idioma",
-    outputTitle:"Traducción Ayoubtaal",
-    inputReverse:"Escribe en Ayoubtaal",
-    outputReverse:"Resultado en letras latinas",
-    copy:"📋 Copiar",
-    clear:"🗑️ Borrar",
-    learnTitle:"🎮 Aprender AyoubTaal",
-    learnSubtitle:"¡Aprende jugando!",
-    points:"Puntos",
-    streak:"Racha",
-    level:"Nivel",
-    alphabet:"🔤 Alfabeto AyoubTaal",
-    alphabetHint:"Pulsa una letra para aprender su código.",
-    quiz:"🧠 Practica tus conocimientos",
-    settingsTitle:"⚙️ Ajustes",
-    language:"🌐 Idioma",
-    theme:"🎨 Color de la aplicación",
-    purple:"💜 Morado",
-    white:"🤍 Blanco",
-    questionLetter:"¿Qué letra representa este código?",
-    questionCode:"¿Cuál es el código de la letra ",
-    letterPlaceholder:"Escribe la letra...",
-    codePlaceholder:"Escribe el código...",
-    check:"Comprobar respuesta",
-    next:"Siguiente pregunta →",
-    empty:"Escribe una respuesta primero.",
-    correct:"¡Correcto! 🎉 +1 punto",
-    wrong:"¡Casi! La respuesta era: "
-  },
-  ar:{
-    subtitle:"لغتك، قواعدك.",
-    translator:"🌐 الترجمة",
-    learning:"🎮 التعلم",
-    settings:"⚙️ الإعدادات",
-    forward:"أي لغة → أيوبتال",
-    reverse:"أيوبتال → أي لغة",
-    inputTitle:"اكتب بأي لغة",
-    outputTitle:"ترجمة أيوبتال",
-    inputReverse:"اكتب بأيوبتال",
-    outputReverse:"النتيجة بالحروف",
-    copy:"📋 نسخ",
-    clear:"🗑️ مسح",
-    learnTitle:"🎮 تعلم أيوبتال",
-    learnSubtitle:"تعلم من خلال اللعب!",
-    points:"النقاط",
-    streak:"التتابع",
-    level:"المستوى",
-    alphabet:"🔤 أبجدية أيوبتال",
-    alphabetHint:"اضغط على حرف لتعلم رمزه.",
-    quiz:"🧠 اختبر معلوماتك",
-    settingsTitle:"⚙️ الإعدادات",
-    language:"🌐 اللغة",
-    theme:"🎨 لون التطبيق",
-    purple:"💜 بنفسجي",
-    white:"🤍 أبيض",
-    questionLetter:"ما الحرف الذي يمثله هذا الرمز؟",
-    questionCode:"ما رمز الحرف ",
-    letterPlaceholder:"اكتب الحرف...",
-    codePlaceholder:"اكتب الرمز...",
-    check:"تحقق من الإجابة",
-    next:"السؤال التالي ←",
-    empty:"اكتب إجابة أولاً.",
-    correct:"إجابة صحيحة! 🎉 +1",
-    wrong:"حاول مرة أخرى! الإجابة هي: "
-  },
-  nl:{
-    subtitle:"Jouw taal, jouw regels.",
-    translator:"🌐 Vertaler",
-    learning:"🎮 Leren",
-    settings:"⚙️ Instellingen",
-    forward:"Elke taal → Ayoubtaal",
-    reverse:"Ayoubtaal → Elke taal",
-    inputTitle:"Schrijf in een taal",
-    outputTitle:"Ayoubtaal vertaling",
-    inputReverse:"Schrijf in Ayoubtaal",
-    outputReverse:"Resultaat in letters",
-    copy:"📋 Kopiëren",
-    clear:"🗑️ Wissen",
-    learnTitle:"🎮 AyoubTaal leren",
-    learnSubtitle:"Leer door te spelen!",
-    points:"Punten",
-    streak:"Reeks",
-    level:"Niveau",
-    alphabet:"🔤 AyoubTaal alfabet",
-    alphabetHint:"Druk op een letter om de code te leren.",
-    quiz:"🧠 Test je kennis",
-    settingsTitle:"⚙️ Instellingen",
-    language:"🌐 Taal",
-    theme:"🎨 Appkleur",
-    purple:"💜 Paars",
-    white:"🤍 Wit",
-    questionLetter:"Welke letter hoort bij deze code?",
-    questionCode:"Wat is de code van de letter ",
-    letterPlaceholder:"Schrijf de letter...",
-    codePlaceholder:"Schrijf de code...",
-    check:"Antwoord controleren",
-    next:"Volgende vraag →",
-    empty:"Schrijf eerst een antwoord.",
-    correct:"Correct! 🎉 +1 punt",
-    wrong:"Bijna! Het antwoord was: "
-  }
+es:{
+subtitle:"Tu idioma, tus reglas.",translator:"🌐 Traductor",learning:"🎮 Aprender",settings:"⚙️ Ajustes",
+forward:"Cualquier idioma → Ayoubtaal",reverse:"Ayoubtaal → Cualquier idioma",
+inputTitle:"Escribe en cualquier idioma",outputTitle:"Traducción Ayoubtaal",
+inputReverse:"Escribe en Ayoubtaal",outputReverse:"Resultado en letras latinas",
+copy:"📋 Copiar",clear:"🗑️ Borrar",learnTitle:"🎮 Aprender AyoubTaal",
+learnSubtitle:"¡Aprende jugando!",points:"Puntos",streak:"Racha",level:"Nivel",
+alphabet:"🔤 Alfabeto AyoubTaal",alphabetHint:"Pulsa una letra para aprender su código.",
+quiz:"🧠 Practica tus conocimientos",settingsTitle:"⚙️ Ajustes",
+language:"🌐 Idioma",theme:"🎨 Color de la aplicación",
+purple:"💜 Morado",white:"🤍 Blanco",check:"Comprobar respuesta",next:"Siguiente pregunta →"
+},
+ar:{
+subtitle:"لغتك، قواعدك.",translator:"🌐 الترجمة",learning:"🎮 التعلم",settings:"⚙️ الإعدادات",
+forward:"أي لغة → أيوبتال",reverse:"أيوبتال → أي لغة",
+inputTitle:"اكتب بأي لغة",outputTitle:"ترجمة أيوبتال",
+inputReverse:"اكتب بأيوبتال",outputReverse:"النتيجة بالحروف",
+copy:"📋 نسخ",clear:"🗑️ مسح",learnTitle:"🎮 تعلم أيوبتال",
+learnSubtitle:"تعلم من خلال اللعب!",points:"النقاط",streak:"التتابع",level:"المستوى",
+alphabet:"🔤 أبجدية أيوبتال",alphabetHint:"اضغط على حرف لتعلم رمزه.",
+quiz:"🧠 اختبر معلوماتك",settingsTitle:"⚙️ الإعدادات",
+language:"🌐 اللغة",theme:"🎨 لون التطبيق",
+purple:"💜 بنفسجي",white:"🤍 أبيض",check:"تحقق من الإجابة",next:"السؤال التالي ←"
+},
+nl:{
+subtitle:"Jouw taal, jouw regels.",translator:"🌐 Vertaler",learning:"🎮 Leren",settings:"⚙️ Instellingen",
+forward:"Elke taal → Ayoubtaal",reverse:"Ayoubtaal → Elke taal",
+inputTitle:"Schrijf in een taal",outputTitle:"Ayoubtaal vertaling",
+inputReverse:"Schrijf in Ayoubtaal",outputReverse:"Resultaat in letters",
+copy:"📋 Kopiëren",clear:"🗑️ Wissen",learnTitle:"🎮 AyoubTaal leren",
+learnSubtitle:"Leer door te spelen!",points:"Punten",streak:"Reeks",level:"Niveau",
+alphabet:"🔤 AyoubTaal alfabet",alphabetHint:"Druk op een letter om de code te leren.",
+quiz:"🧠 Test je kennis",settingsTitle:"⚙️ Instellingen",
+language:"🌐 Taal",theme:"🎨 Appkleur",
+purple:"💜 Paars",white:"🤍 Wit",check:"Antwoord controleren",next:"Volgende vraag →"
+}
 };
 
 let currentLanguage="es";
-
 function updateTranslatorLabels(){
-  const t=translations[currentLanguage];
-
-  document.getElementById("forward").textContent=t.forward;
-  document.getElementById("reverse").textContent=t.reverse;
-
-  document.getElementById("inputTitle").textContent=
-    direction==="forward" ? t.inputTitle : t.inputReverse;
-
-  document.getElementById("outputTitle").textContent=
-    direction==="forward" ? t.outputTitle : t.outputReverse;
-
-  document.getElementById("input").placeholder=t.inputTitle;
+const t=translations[currentLanguage];
+document.getElementById("forward").textContent=t.forward;
+document.getElementById("reverse").textContent=t.reverse;
+document.getElementById("inputTitle").textContent=direction==="forward"?t.inputTitle:t.inputReverse;
+document.getElementById("outputTitle").textContent=direction==="forward"?t.outputTitle:t.outputReverse;
+document.getElementById("input").placeholder=t.inputTitle;
 }
-
 function updateLanguage(){
-  currentLanguage=document.getElementById("language").value;
-  const t=translations[currentLanguage];
-
-  document.documentElement.lang=currentLanguage;
-  document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
-
-  document.getElementById("subtitle").textContent=t.subtitle;
-  document.getElementById("navTranslator").textContent=t.translator;
-  document.getElementById("navLearning").textContent=t.learning;
-  document.getElementById("navSettings").textContent=t.settings;
-
-  document.getElementById("copy").textContent=t.copy;
-  document.getElementById("clear").textContent=t.clear;
-
-  document.getElementById("learnTitle").textContent=t.learnTitle;
-  document.getElementById("learnSubtitle").textContent=t.learnSubtitle;
-  document.getElementById("pointsLabel").textContent=t.points;
-  document.getElementById("streakLabel").textContent=t.streak;
-  document.getElementById("levelLabel").textContent=t.level;
-
-  document.getElementById("alphabetTitle").textContent=t.alphabet;
-  document.getElementById("alphabetHint").textContent=t.alphabetHint;
-  document.getElementById("quizTitle").textContent=t.quiz;
-
-  document.getElementById("settingsTitle").textContent=t.settingsTitle;
-  document.getElementById("languageLabel").textContent=t.language;
-  document.getElementById("themeLabel").textContent=t.theme;
-
-  document.querySelector('#theme option[value="purple"]').textContent=t.purple;
-  document.querySelector('#theme option[value="white"]').textContent=t.white;
-
-  document.getElementById("check").textContent=t.check;
-  document.getElementById("next").textContent=t.next;
-
-  updateTranslatorLabels();
-  newQuestion();
+currentLanguage=document.getElementById("language").value;
+const t=translations[currentLanguage];
+document.documentElement.lang=currentLanguage;
+document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
+document.getElementById("subtitle").textContent=t.subtitle;
+document.getElementById("navTranslator").textContent=t.translator;
+document.getElementById("navLearning").textContent=t.learning;
+document.getElementById("navSettings").textContent=t.settings;
+document.getElementById("copy").textContent=t.copy;
+document.getElementById("clear").textContent=t.clear;
+document.getElementById("learnTitle").textContent=t.learnTitle;
+document.getElementById("learnSubtitle").textContent=t.learnSubtitle;
+document.getElementById("pointsLabel").textContent=t.points;
+document.getElementById("streakLabel").textContent=t.streak;
+document.getElementById("levelLabel").textContent=t.level;
+document.getElementById("alphabetTitle").textContent=t.alphabet;
+document.getElementById("alphabetHint").textContent=t.alphabetHint;
+document.getElementById("quizTitle").textContent=t.quiz;
+document.getElementById("settingsTitle").textContent=t.settingsTitle;
+document.getElementById("languageLabel").textContent=t.language;
+document.getElementById("themeLabel").textContent=t.theme;
+document.querySelector('#theme option[value="purple"]').textContent=t.purple;
+document.querySelector('#theme option[value="white"]').textContent=t.white;
+document.getElementById("check").textContent=t.check;
+document.getElementById("next").textContent=t.next;
+updateTranslatorLabels();newQuestion();
 }
-
 document.getElementById("language").addEventListener("change",updateLanguage);
 
-// =================================
-// TEMA MORADO / BLANCO
-// =================================
-
 document.getElementById("theme").addEventListener("change",event=>{
-  document.body.classList.toggle("white",event.target.value==="white");
+document.body.classList.toggle("white",event.target.value==="white");
+});
+updateLanguage();
+
+/* =================================
+   EASTER EGG SECRETO DE LA COMUNIDAD
+   ================================= */
+
+let secretTaps=0;
+let secretUnlocked=false;
+let secretTimer=null;
+
+const secretTrigger=document.getElementById("secretTrigger");
+const secretPage=document.getElementById("secretPage");
+const secretMessage=document.getElementById("secretMessage");
+
+secretTrigger.addEventListener("click",()=>{
+if(secretUnlocked)return;
+
+secretTaps++;
+clearTimeout(secretTimer);
+
+secretTimer=setTimeout(()=>{
+secretTaps=0;
+},2500);
+
+if(secretTaps>=5){
+secretUnlocked=true;
+secretTaps=0;
+
+/* El mensaje está oculto hasta descubrirlo. */
+secretMessage.textContent=atob(
+"QXlvdWJUYWFsIENvbW11bml0eQ=="
+);
+
+secretPage.classList.add("show");
+}
 });
 
-updateLanguage();
-</script>
+document.getElementById("secretClose").addEventListener("click",()=>{
+secretPage.classList.remove("show");
+});
 
+</script>
 </body>
 </html>
