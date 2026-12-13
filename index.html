@@ -299,9 +299,10 @@ animation:secretRise 1s ease;
 }
 
 .hidden-clue{
+display:block;
 font-size:9px;
-letter-spacing:1px;
-opacity:.15;
+letter-spacing:2px;
+opacity:.12;
 overflow-wrap:anywhere;
 user-select:text;
 }
@@ -320,7 +321,6 @@ to{transform:translateY(0);opacity:1}
 from{filter:drop-shadow(0 0 5px #9333ea)}
 to{filter:drop-shadow(0 0 25px #d8a5ff)}
 }
-
 </style>
 </head>
 
@@ -480,6 +480,9 @@ Has encontrado una zona especial de AyoubTaal.
 <input
 id="secretInput"
 class="answer-input"
+type="text"
+inputmode="numeric"
+maxlength="8"
 placeholder="Introduce el código..."
 autocomplete="off"
 >
@@ -1033,7 +1036,7 @@ document.body.classList.toggle("white",event.target.value==="white");
 updateLanguage();
 
 // =================================
-// EASTER EGG: BÚSQUEDA SECRETA
+// EASTER EGG: CÓDIGO NUMÉRICO
 // =================================
 
 let secretTaps=0;
@@ -1045,14 +1048,104 @@ const secretPage=document.getElementById("secretPage");
 const secretInput=document.getElementById("secretInput");
 const secretFeedback=document.getElementById("secretFeedback");
 
-// La pista se genera sin escribir la palabra original directamente.
+// El código se reconstruye mediante valores codificados.
+const secretCode=String.fromCharCode(
+...([125,113,123,126,120,127,122,124].map(n=>n^73))
+);
+
+// La pista aparece discretamente dentro de la aplicación.
 const hiddenClue=document.createElement("span");
 hiddenClue.className="hidden-clue";
-hiddenClue.textContent=encode(atob("Q09NVU5JREFE"));
-
-// Se integra discretamente en la interfaz.
+hiddenClue.textContent=secretCode;
 document.querySelector(".subtitle").appendChild(hiddenClue);
 
-// Activación de la zona secreta.
+// Cinco toques abren la zona especial.
 
-secretTrig
+secretTrigger.addEventListener("click",()=>{
+
+if(secretUnlocked)return;
+
+secretTaps++;
+
+clearTimeout(secretTimer);
+
+secretTimer=setTimeout(()=>{
+secretTaps=0;
+},2500);
+
+if(secretTaps>=5){
+
+secretTaps=0;
+
+secretPage.classList.add("show");
+
+secretInput.value="";
+secretFeedback.textContent="";
+
+secretInput.style.display="block";
+document.getElementById("secretCheck").style.display="inline-block";
+document.getElementById("secretBack").style.display="inline-block";
+document.getElementById("secretSuccess").style.display="none";
+
+}
+
+});
+
+// Solo se aceptan números y un máximo de ocho cifras.
+
+secretInput.addEventListener("input",()=>{
+secretInput.value=secretInput.value.replace(/\D/g,"").slice(0,8);
+});
+
+// Comprobar el código.
+
+document.getElementById("secretCheck").onclick=()=>{
+
+const attempt=secretInput.value.trim();
+
+if(/^\d{8}$/.test(attempt)&&attempt===secretCode){
+
+secretUnlocked=true;
+
+document.getElementById("secretSuccess").style.display="block";
+
+secretInput.style.display="none";
+
+document.getElementById("secretCheck").style.display="none";
+document.getElementById("secretBack").style.display="none";
+
+secretFeedback.textContent="";
+
+// Mensaje reservado para toda la comunidad.
+
+document.getElementById("communityMessage").textContent=
+atob("R3JhY2lhcyBwb3IgZm9ybWFyIHBhcnRlIGRlIGxhIGNvbXVuaWRhZCBBeW91YlRhYWwuIEVzdGUgaWRpb21hIGxvIGNvbnN0cnVpbW9zIGVudHJlIHRvZG9zLg==");
+
+}else{
+
+secretFeedback.textContent="Código incorrecto. ¡Sigue buscando!";
+
+}
+
+};
+
+secretInput.addEventListener("keydown",event=>{
+
+if(event.key==="Enter"){
+document.getElementById("secretCheck").click();
+}
+
+});
+
+document.getElementById("secretBack").onclick=()=>{
+secretPage.classList.remove("show");
+};
+
+document.getElementById("secretClose").onclick=()=>{
+secretPage.classList.remove("show");
+};
+
+</script>
+
+</body>
+</html>
