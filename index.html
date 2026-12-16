@@ -7,1402 +7,493 @@
 <meta name="theme-color" content="#9333ea">
 <link rel="manifest" href="manifest.json">
 <title>AyoubTaal</title>
-
 <style>
 *{box-sizing:border-box}
-
-:root{
---bg:#050505;
---panel:#151515;
---card:#25202d;
---text:white;
---muted:#aaa;
---primary:#9333ea;
---secondary:#a855f7;
---border:#444;
-}
-
-body.white{
---bg:#f5f3fa;
---panel:#fff;
---card:#eee8f7;
---text:#21172b;
---muted:#665c70;
---border:#d5c9e2;
-}
-
-body{
-margin:0;
-padding:18px 16px 95px;
-background:var(--bg);
-color:var(--text);
-font-family:Arial,sans-serif;
-transition:.2s;
-}
-
+:root{--bg:#050505;--panel:#151515;--card:#25202d;--text:white;--muted:#aaa;--primary:#9333ea;--secondary:#a855f7;--border:#444}
+body.white{--bg:#f5f3fa;--panel:#fff;--card:#eee8f7;--text:#21172b;--muted:#665c70;--border:#d5c9e2}
+body{margin:0;padding:18px 16px 95px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
 .container{max-width:650px;margin:auto}
-
-h1{
-text-align:center;
-color:var(--secondary);
-font-size:32px;
-margin-bottom:5px;
-}
-
+h1{text-align:center;color:var(--secondary);font-size:32px;margin-bottom:5px}
 .subtitle{text-align:center;color:var(--muted)}
 h3{color:var(--secondary)}
-
-textarea,.answer-input{
-width:100%;
-background:var(--panel);
-color:var(--text);
-border:2px solid var(--border);
-border-radius:12px;
-padding:12px;
-font-size:16px;
-}
-
-textarea{
-min-height:75px;
-height:75px;
-resize:vertical;
-}
-
-#output{
-min-height:70px;
-padding:15px;
-background:var(--panel);
-border:2px solid var(--primary);
-border-radius:12px;
-overflow-wrap:anywhere;
-white-space:pre-wrap;
-}
-
-button,select{
-border:0;
-border-radius:10px;
-padding:13px;
-font-weight:bold;
-cursor:pointer;
-}
-
+textarea,.answer-input{width:100%;background:var(--panel);color:var(--text);border:2px solid var(--border);border-radius:12px;padding:12px;font-size:16px}
+textarea{min-height:75px;height:75px;resize:vertical}
+#output{min-height:70px;padding:15px;background:var(--panel);border:2px solid var(--primary);border-radius:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+button,select{border:0;border-radius:10px;padding:13px;font-weight:bold;cursor:pointer}
 button{background:var(--primary);color:white}
 button:disabled{opacity:.5}
-
-.mode{
-flex:1;
-background:var(--card);
-color:var(--text);
-}
-
+.mode{flex:1;background:var(--card);color:var(--text)}
 .mode.active{background:var(--primary);color:white}
-
-.buttons,.actions{
-display:flex;
-gap:9px;
-margin:20px 0;
-}
-
+.buttons,.actions{display:flex;gap:9px;margin:20px 0}
 .actions button{flex:1}
 .clear{background:#6d28d9}
-
-.page{display:none}
-.page.active{display:block}
-
-.panel{
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:15px;
-padding:17px;
-margin-top:18px;
-}
-
-.bottom-nav{
-position:fixed;
-bottom:0;
-left:0;
-width:100%;
-display:flex;
-justify-content:space-around;
-background:var(--panel);
-border-top:1px solid var(--border);
-padding:10px 3px;
-z-index:10;
-}
-
-.nav-button{
-background:transparent;
-color:var(--muted);
-padding:9px 8px;
-font-size:12px;
-}
-
+.page{display:none}.page.active{display:block}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:17px;margin-top:18px}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:var(--panel);border-top:1px solid var(--border);padding:10px 3px;z-index:10}
+.nav-button{background:transparent;color:var(--muted);padding:9px 8px;font-size:12px}
 .nav-button.active{color:var(--secondary)}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(6,minmax(0,1fr));
-gap:6px;
-margin-top:15px;
-}
-
-.letter{
-background:var(--card);
-color:var(--text);
-min-height:52px;
-font-size:16px;
-border:1px solid var(--border);
-padding:5px;
-}
-
-.letter.selected{
-background:var(--primary);
-color:white;
-}
-
-.grid-number{
-background:transparent;
-color:var(--secondary);
-border:0;
-font-size:13px;
-min-height:35px;
-padding:4px;
-}
-
-.code-display{
-background:var(--card);
-padding:15px;
-border-radius:10px;
-text-align:center;
-font-size:22px;
-overflow-wrap:anywhere;
-}
-
-.stats{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:8px;
-text-align:center;
-margin:18px 0;
-}
-
-.stat{
-background:var(--card);
-border-radius:10px;
-padding:12px 4px;
-}
-
-.stat strong{
-display:block;
-color:var(--secondary);
-font-size:23px;
-margin-top:6px;
-}
-
-#question{
-text-align:center;
-font-size:21px;
-white-space:pre-line;
-overflow-wrap:anywhere;
-margin:25px 0;
-}
-
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:15px}
+.letter{background:var(--card);color:var(--text);min-height:52px;font-size:16px;border:1px solid var(--border);padding:5px}
+.letter.selected{background:var(--primary);color:white}
+.grid-number{background:transparent;color:var(--secondary);border:0;font-size:13px;min-height:35px;padding:4px;display:flex;align-items:center;justify-content:center}
+.code-display{background:var(--card);padding:15px;border-radius:10px;text-align:center;font-size:22px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:18px 0}
+.stat{background:var(--card);border-radius:10px;padding:12px 4px}
+.stat strong{display:block;color:var(--secondary);font-size:23px;margin-top:6px}
+#question{text-align:center;font-size:21px;white-space:pre-line;overflow-wrap:anywhere;margin:25px 0}
 .quiz-button{width:100%;margin-top:12px}
-
-#feedback{
-min-height:25px;
-text-align:center;
-font-weight:bold;
-}
-
-.setting-label{
-display:block;
-margin:18px 0 8px;
-color:var(--secondary);
-font-weight:bold;
-}
-
-select{
-width:100%;
-background:var(--card);
-color:var(--text);
-border:1px solid var(--border);
-}
-
-.progress-detail{
-color:var(--muted);
-line-height:1.8;
-}
-
-footer{
-text-align:center;
-color:var(--muted);
-margin-top:35px;
-font-size:13px;
-}
-
-#resetProgress{
-width:100%;
-margin-top:10px;
-background:#6d28d9;
-}
-
-/* EASTER EGG */
-
-#secretPage{
-position:fixed;
-inset:0;
-z-index:100;
-background:radial-gradient(circle at center,#321052,#08040e 75%);
-display:none;
-align-items:center;
-justify-content:center;
-padding:24px;
-text-align:center;
-overflow-y:auto;
-}
-
-#secretPage.show{
-display:flex;
-animation:secretFade .8s ease;
-}
-
-.secret-content{
-max-width:480px;
-width:100%;
-animation:secretRise 1s ease;
-}
-
-.secret-symbol{
-font-size:65px;
-animation:secretGlow 2s infinite alternate;
-}
-
-.secret-title{
-font-size:30px;
-color:#d8a5ff;
-margin:20px 0;
-}
-
-.secret-message{
-font-size:19px;
-line-height:1.7;
-color:white;
-}
-
-.secret-close{
-margin-top:20px;
-background:#9333ea;
-padding:14px 28px;
-}
-
-#secretInput{
-margin:15px 0;
-text-align:center;
-}
-
-#secretFeedback{
-min-height:25px;
-color:#f87171;
-}
-
-#secretSuccess{
-display:none;
-animation:secretRise 1s ease;
-}
-
-.hidden-clue{
-display:block;
-font-size:7px;
-letter-spacing:4px;
-opacity:.035;
-overflow-wrap:anywhere;
-user-select:none;
-}
-
-@keyframes secretFade{
-from{opacity:0}
-to{opacity:1}
-}
-
-@keyframes secretRise{
-from{transform:translateY(25px);opacity:0}
-to{transform:translateY(0);opacity:1}
-}
-
-@keyframes secretGlow{
-from{filter:drop-shadow(0 0 5px #9333ea)}
-to{filter:drop-shadow(0 0 25px #d8a5ff)}
-}
-
-@media(max-width:390px){
-.nav-button{font-size:11px;padding:8px 5px}
-.grid{gap:4px}
-.letter{min-height:45px;font-size:14px}
-}
+#feedback{text-align:center;font-weight:bold;min-height:25px}
+.setting-label{display:block;margin:18px 0 8px;color:var(--secondary);font-weight:bold}
+select{width:100%;background:var(--card);color:var(--text);border:1px solid var(--border)}
+.progress-detail{color:var(--muted);line-height:1.8;white-space:pre-line}
+footer{text-align:center;color:var(--muted);margin-top:35px;font-size:13px;cursor:pointer}
+#resetProgress{width:100%;margin-top:10px;background:#6d28d9}
+#secretPage{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at center,#321052,#08040e 75%);display:none;align-items:center;justify-content:center;padding:24px;text-align:center;overflow-y:auto}
+#secretPage.show{display:flex;animation:secretFade .8s ease}
+.secret-content{max-width:480px;width:100%;animation:secretRise 1s ease}
+.secret-symbol{font-size:65px;animation:secretGlow 2s infinite alternate}
+.secret-title{font-size:30px;color:#d8a5ff;margin:20px 0}
+.secret-message{font-size:19px;line-height:1.7;color:white}
+.secret-close{margin-top:20px;background:#9333ea;padding:14px 28px}
+#secretInput{margin:15px 0;text-align:center}
+#secretFeedback{min-height:25px;color:#f87171}
+#secretSuccess{display:none;animation:secretRise 1s ease}
+.hidden-clue{display:block;font-size:5px;letter-spacing:5px;opacity:.025;overflow-wrap:anywhere;user-select:none;line-height:5px}
+@keyframes secretFade{from{opacity:0}to{opacity:1}}
+@keyframes secretRise{from{transform:translateY(25px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes secretGlow{from{filter:drop-shadow(0 0 5px #9333ea)}to{filter:drop-shadow(0 0 25px #d8a5ff)}}
+@media(max-width:390px){.nav-button{font-size:11px;padding:8px 5px}.grid{gap:4px}.letter{min-height:45px;font-size:14px}}
 </style>
 </head>
-
 <body>
-
 <div class="container">
-
 <header>
 <h1>💜 AyoubTaal</h1>
 <p class="subtitle" id="subtitle">Tu idioma, tus reglas.</p>
 </header>
 
-<!-- TRADUCTOR -->
-
 <section class="page active" id="translator">
-
 <div class="buttons">
 <button class="mode active" id="forward">Cualquier idioma → Ayoubtaal</button>
 <button class="mode" id="reverse">Ayoubtaal → Cualquier idioma</button>
 </div>
-
 <h3 id="inputTitle">Escribe en cualquier idioma</h3>
 <textarea id="input" placeholder="Escribe aquí..."></textarea>
-
 <h3 id="outputTitle">Traducción Ayoubtaal</h3>
 <div id="output"></div>
-
 <div class="actions">
 <button id="copy">📋 Copiar</button>
 <button class="clear" id="clear">🗑️ Borrar</button>
 </div>
-
 </section>
 
-<!-- APRENDER -->
-
 <section class="page" id="learning">
-
 <h2 id="learnTitle">🎮 Aprender AyoubTaal</h2>
 <p class="subtitle" id="learnSubtitle">¡Aprende jugando!</p>
-
 <div class="panel">
-
 <h3 id="alphabetTitle">🔤 Alfabeto AyoubTaal</h3>
 <p class="subtitle" id="alphabetHint">Pulsa una letra para aprender su código.</p>
-
 <div class="grid" id="alphabetGrid"></div>
-
 <div id="letterInfo" style="display:none;margin-top:18px">
 <h3 id="selectedLetter" style="text-align:center"></h3>
 <div class="code-display" id="selectedCode"></div>
 </div>
-
 </div>
-
 <div class="panel">
-
-<h3>💡 Cómo funciona AyoubTaal</h3>
-<p class="subtitle">
-Cada letra tiene una posición en una cuadrícula de 5 por 5.
-El primer grupo de puntos indica la fila y el segundo la columna.
-Por ejemplo, una fila y una columna se representan con puntos.
-</p>
-
+<h3 id="howTitle">💡 Cómo funciona AyoubTaal</h3>
+<p class="subtitle" id="howText">Cada letra tiene una posición en una cuadrícula de 5 por 5. El primer grupo de puntos indica la fila y el segundo la columna. Por ejemplo, una fila y una columna se representan con puntos.</p>
 </div>
-
 <div class="panel">
-
 <h3 id="quizTitle">🧠 Practica tus conocimientos</h3>
-
 <div id="question">Preparando pregunta...</div>
-
-<input
-id="answer"
-class="answer-input"
-placeholder="Escribe tu respuesta..."
-autocomplete="off"
->
-
+<input id="answer" class="answer-input" placeholder="Escribe tu respuesta..." autocomplete="off">
 <button class="quiz-button" id="check">Comprobar respuesta</button>
-
 <p id="feedback"></p>
-
 <button class="quiz-button" id="next">Siguiente pregunta →</button>
-
 </div>
-
 </section>
-
-<!-- PROGRESO -->
 
 <section class="page" id="progress">
-
-<h2>📊 Mi progreso</h2>
-<p class="subtitle">Tus estadísticas y tus logros.</p>
-
+<h2 id="progressTitle">📊 Mi progreso</h2>
+<p class="subtitle" id="progressSubtitle">Tus estadísticas y tus logros.</p>
 <div class="stats">
-
-<div class="stat">
-⭐ Puntos
-<strong id="score">0</strong>
+<div class="stat"><span id="pointsLabel">⭐ Puntos</span><strong id="score">0</strong></div>
+<div class="stat"><span id="streakLabel">🔥 Racha</span><strong id="streak">0</strong></div>
+<div class="stat"><span id="levelLabel">📈 Nivel</span><strong id="level">1</strong></div>
+<div class="stat"><span id="recordLabel">🏆 Récord</span><strong id="bestStreak">0</strong></div>
+<div class="stat"><span id="questionsLabel">📝 Preguntas</span><strong id="totalAnswered">0</strong></div>
+<div class="stat"><span id="accuracyLabel">🎯 Precisión</span><strong id="accuracy">0%</strong></div>
 </div>
-
-<div class="stat">
-🔥 Racha
-<strong id="streak">0</strong>
-</div>
-
-<div class="stat">
-📈 Nivel
-<strong id="level">1</strong>
-</div>
-
-<div class="stat">
-🏆 Récord
-<strong id="bestStreak">0</strong>
-</div>
-
-<div class="stat">
-📝 Preguntas
-<strong id="totalAnswered">0</strong>
-</div>
-
-<div class="stat">
-🎯 Precisión
-<strong id="accuracy">0%</strong>
-</div>
-
-</div>
-
 <div class="panel">
-<h3>📚 Resumen</h3>
-<p class="progress-detail" id="progressDetails">
-Todavía no hay estadísticas. ¡Empieza a jugar!
-</p>
+<h3 id="summaryTitle">📚 Resumen</h3>
+<p class="progress-detail" id="progressDetails">Todavía no hay estadísticas. ¡Empieza a jugar!</p>
 </div>
-
 </section>
 
-<!-- AJUSTES -->
-
 <section class="page" id="settings">
-
 <h2 id="settingsTitle">⚙️ Ajustes</h2>
-
 <div class="panel">
-
 <label class="setting-label" id="languageLabel">🌐 Idioma</label>
-
 <select id="language">
 <option value="es">🇪🇸 Español</option>
 <option value="ar">🇲🇦 العربية</option>
 <option value="nl">🇳🇱 Nederlands</option>
 </select>
-
 <label class="setting-label" id="themeLabel">🎨 Color de la aplicación</label>
-
 <select id="theme">
 <option value="purple">💜 Morado</option>
 <option value="white">🤍 Blanco</option>
 </select>
-
-<label class="setting-label">🔊 Sonidos</label>
+<label class="setting-label" id="soundLabel">🔊 Sonidos</label>
 <select id="sound">
 <option value="on">Activados</option>
 <option value="off">Desactivados</option>
 </select>
-
 </div>
-
 <div class="panel">
-<h3>💾 Datos</h3>
-<p class="subtitle">Tu progreso se guarda automáticamente en este dispositivo.</p>
+<h3 id="dataTitle">💾 Datos</h3>
+<p class="subtitle" id="dataText">Tu progreso se guarda automáticamente en este dispositivo.</p>
 <button id="resetProgress">Reiniciar progreso</button>
 </div>
-
-<footer id="secretTrigger">
-AyoubTaal co. © 2026
-</footer>
-
+<footer id="secretTrigger">AyoubTaal © 2026</footer>
 </section>
-
 </div>
-
-<!-- NAVEGACIÓN INFERIOR -->
 
 <nav class="bottom-nav">
-
 <button class="nav-button active" data-page="translator" id="navTranslator">🌐 Traductor</button>
-
 <button class="nav-button" data-page="learning" id="navLearning">🎮 Aprender</button>
-
 <button class="nav-button" data-page="progress" id="navProgress">📊 Progreso</button>
-
 <button class="nav-button" data-page="settings" id="navSettings">⚙️ Ajustes</button>
-
 </nav>
 
-<!-- PANTALLA SECRETA -->
-
 <div id="secretPage" role="dialog" aria-modal="true">
-
 <div class="secret-content">
-
 <div class="secret-symbol">🔐</div>
-
-<h2 class="secret-title">Acceso especial</h2>
-
-<p class="secret-message">
-Has encontrado una zona especial de AyoubTaal.
-</p>
-
-<input
-id="secretInput"
-class="answer-input"
-type="text"
-inputmode="numeric"
-maxlength="8"
-placeholder="Introduce el código..."
-autocomplete="off"
->
-
-<button class="secret-close" id="secretCheck">
-Desbloquear
-</button>
-
+<h2 class="secret-title" id="secretTitle">Acceso especial</h2>
+<p class="secret-message" id="secretIntro">Has encontrado una zona especial de AyoubTaal.</p>
+<input id="secretInput" class="answer-input" type="text" inputmode="numeric" maxlength="8" placeholder="Introduce el código..." autocomplete="off">
+<button class="secret-close" id="secretCheck">Desbloquear</button>
 <p id="secretFeedback"></p>
-
 <div id="secretSuccess">
-
 <div class="secret-symbol">💜✨</div>
-
-<h2 class="secret-title">¡Secreto desbloqueado!</h2>
-
+<h2 class="secret-title" id="secretSuccessTitle">¡Secreto desbloqueado!</h2>
 <p class="secret-message" id="communityMessage"></p>
-
-<button class="secret-close" id="secretClose">
-Continuar
-</button>
-
+<button class="secret-close" id="secretClose">Continuar</button>
 </div>
-
-<button class="secret-close" id="secretBack">
-Volver
-</button>
-
+<button class="secret-close" id="secretBack">Volver</button>
 </div>
 </div>
 
 <script>
-
-// =================================
-// ALFABETO AYOUBTAAL
-// =================================
-
-const letters=[
-["A","B","C","D","E"],
-["F","G","H","I","J"],
-["L","M","N","O","P"],
-["Q","R","S","T","U"],
-["V","W","X","Y","Z"]
-];
-
+const letters=[["A","B","C","D","E"],["F","G","H","I","J"],["L","M","N","O","P"],["Q","R","S","T","U"],["V","W","X","Y","Z"]];
 const codes={};
-
-letters.forEach((row,r)=>{
-row.forEach((letter,c)=>{
-codes[letter]=".".repeat(r+1)+" "+".".repeat(c+1);
-});
-});
-
+letters.forEach((row,r)=>row.forEach((letter,c)=>codes[letter]=".".repeat(r+1)+" "+".".repeat(c+1)));
 codes.K=codes.C;
-
 const reverseCodes={};
-
-Object.keys(codes).forEach(letter=>{
-if(!reverseCodes[codes[letter]]){
-reverseCodes[codes[letter]]=letter;
-}
-});
-
+Object.keys(codes).forEach(letter=>{if(!reverseCodes[codes[letter]])reverseCodes[codes[letter]]=letter});
 const alphabet=Object.keys(codes).filter(letter=>letter!=="K");
-
 const WORD_SEPARATOR=" /       / ";
-
-// =================================
-// GUARDADO AUTOMÁTICO
-// =================================
-
 const STORAGE_KEY="ayoubtaal_22_data";
-
-const defaults={
-score:0,
-streak:0,
-bestStreak:0,
-totalAnswered:0,
-correctAnswers:0,
-language:"es",
-theme:"purple",
-sound:"on"
-};
-
+const defaults={score:0,streak:0,bestStreak:0,totalAnswered:0,correctAnswers:0,language:"es",theme:"purple",sound:"on"};
 let saved={...defaults};
 
+function saveData(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch(e){console.warn("No se pudieron guardar los datos.")}}
 function loadData(){
-try{
-const stored=localStorage.getItem(STORAGE_KEY);
-if(stored){
-saved={...defaults,...JSON.parse(stored)};
-}
-}catch(error){
-saved={...defaults};
-}
-
-saved.score=Math.max(0,Number(saved.score)||0);
-saved.streak=Math.max(0,Number(saved.streak)||0);
-saved.bestStreak=Math.max(0,Number(saved.bestStreak)||0);
-saved.totalAnswered=Math.max(0,Number(saved.totalAnswered)||0);
-saved.correctAnswers=Math.max(0,Number(saved.correctAnswers)||0);
-
+try{saved={...defaults,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch(e){saved={...defaults}}
+["score","streak","bestStreak","totalAnswered","correctAnswers"].forEach(k=>saved[k]=Math.max(0,Number(saved[k])||0));
 document.getElementById("language").value=saved.language;
 document.getElementById("theme").value=saved.theme;
 document.getElementById("sound").value=saved.sound;
-
 document.body.classList.toggle("white",saved.theme==="white");
-
 updateStats();
 }
-
-function saveData(){
-try{
-localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
-}catch(error){
-console.warn("No se pudieron guardar los datos.");
-}
-}
-
-// =================================
-// TRADUCTOR
-// =================================
-
-let direction="forward";
-
-const input=document.getElementById("input");
-const output=document.getElementById("output");
-
-function encode(text){
-
-return text.toUpperCase()
-.trim()
-.split(/\s+/)
-.map(word=>{
-
-return [...word].map(char=>{
-
-if(char==="Ñ")return "[Ñ]";
-
-const normalized=char.normalize("NFD")
-.replace(/[\u0300-\u036f]/g,"");
-
-return codes[normalized]||char;
-
-}).join(" / ");
-
-}).join(WORD_SEPARATOR);
-
-}
-
-function normalizeCode(token){
-
-return token
-.trim()
-.replace(/^\/+|\/+$/g,"")
-.trim()
-.replace(/\s+/g," ");
-
-}
-
-function decode(text){
-
-return text.trim()
-.split(/\s*\/\s{3,}\s*\//)
-.map(word=>{
-
-return word.split("/")
-.map(token=>{
-
-token=normalizeCode(token);
-
-if(token==="[Ñ]")return "Ñ";
-
-return reverseCodes[token]||token;
-
-}).join("");
-
-}).join(" ");
-
-}
-
-function translate(){
-
-const text=input.value;
-
-output.textContent=!text.trim()
-?""
-:direction==="forward"
-?encode(text)
-:decode(text);
-
-}
-
-input.addEventListener("input",translate);
-
-function updateTranslatorLabels(){
-
-const t=translations[currentLanguage];
-
-document.getElementById("forward").textContent=t.forward;
-document.getElementById("reverse").textContent=t.reverse;
-
-document.getElementById("inputTitle").textContent=
-direction==="forward"?t.inputTitle:t.inputReverse;
-
-document.getElementById("outputTitle").textContent=
-direction==="forward"?t.outputTitle:t.outputReverse;
-
-}
-
-document.getElementById("forward").onclick=()=>{
-
-direction="forward";
-
-document.getElementById("forward").classList.add("active");
-document.getElementById("reverse").classList.remove("active");
-
-translate();
-updateTranslatorLabels();
-
-};
-
-document.getElementById("reverse").onclick=()=>{
-
-direction="reverse";
-
-document.getElementById("reverse").classList.add("active");
-document.getElementById("forward").classList.remove("active");
-
-translate();
-updateTranslatorLabels();
-
-};
-
-document.getElementById("copy").onclick=async()=>{
-
-if(output.textContent){
-try{
-await navigator.clipboard.writeText(output.textContent);
-document.getElementById("copy").textContent="¡Copiado!";
-setTimeout(()=>{
-document.getElementById("copy").textContent=translations[currentLanguage].copy;
-},1200);
-}catch(error){
-alert("No se pudo copiar el texto.");
-}
-}
-
-};
-
-document.getElementById("clear").onclick=()=>{
-
-input.value="";
-output.textContent="";
-
-};
-
-// =================================
-// PESTAÑAS INFERIORES
-// =================================
-
-document.querySelectorAll(".nav-button").forEach(button=>{
-
-button.onclick=()=>{
-
-document.querySelectorAll(".page").forEach(page=>{
-page.classList.remove("active");
-});
-
-document.querySelectorAll(".nav-button").forEach(nav=>{
-nav.classList.remove("active");
-});
-
-document.getElementById(button.dataset.page).classList.add("active");
-
-button.classList.add("active");
-
-};
-
-});
-
-// =================================
-// CUADRÍCULA NUMERADA
-// =================================
-
-const alphabetGrid=document.getElementById("alphabetGrid");
-
-function buildGrid(){
-
-alphabetGrid.innerHTML="";
-
-const empty=document.createElement("div");
-empty.className="grid-number";
-alphabetGrid.appendChild(empty);
-
-for(let col=1;col<=5;col++){
-const number=document.createElement("div");
-number.className="grid-number";
-number.textContent=col;
-alphabetGrid.appendChild(number);
-}
-
-letters.forEach((row,rowIndex)=>{
-
-const rowNumber=document.createElement("div");
-rowNumber.className="grid-number";
-rowNumber.textContent=rowIndex+1;
-alphabetGrid.appendChild(rowNumber);
-
-row.forEach(letter=>{
-
-const button=document.createElement("button");
-
-button.className="letter";
-button.textContent=letter==="C"?"C/K":letter;
-
-button.onclick=()=>{
-
-document.querySelectorAll(".letter").forEach(item=>{
-item.classList.remove("selected");
-});
-
-button.classList.add("selected");
-
-document.getElementById("letterInfo").style.display="block";
-
-document.getElementById("selectedLetter").textContent=
-letter==="C"?"Letra C / K":"Letra "+letter;
-
-document.getElementById("selectedCode").textContent=codes[letter];
-
-};
-
-alphabetGrid.appendChild(button);
-
-});
-
-});
-
-}
-
-buildGrid();
-
-// =================================
-// APRENDIZAJE Y QUIZ
-// =================================
-
-let currentQuestion=null;
-let answered=false;
-
-const answer=document.getElementById("answer");
-const question=document.getElementById("question");
-const feedback=document.getElementById("feedback");
-
-function getLevel(){
-
-if(saved.score>=30)return 5;
-if(saved.score>=20)return 4;
-if(saved.score>=10)return 3;
-if(saved.score>=5)return 2;
-
-return 1;
-
-}
-
-function updateStats(){
-
-document.getElementById("score").textContent=saved.score;
-document.getElementById("streak").textContent=saved.streak;
-document.getElementById("level").textContent=getLevel();
-document.getElementById("bestStreak").textContent=saved.bestStreak;
-document.getElementById("totalAnswered").textContent=saved.totalAnswered;
-
-const accuracy=saved.totalAnswered
-?Math.round(saved.correctAnswers/saved.totalAnswered*100)
-:0;
-
-document.getElementById("accuracy").textContent=accuracy+"%";
-
-document.getElementById("progressDetails").textContent=
-"Respuestas correctas: "+saved.correctAnswers+
-"\nRespuestas incorrectas: "+(saved.totalAnswered-saved.correctAnswers)+
-"\nNivel actual: "+getLevel()+
-"\nMejor racha: "+saved.bestStreak;
-
-}
-
-function newQuestion(){
-
-answered=false;
-answer.disabled=false;
-answer.value="";
-feedback.textContent="";
-feedback.style.color="var(--text)";
-
-const letter=alphabet[Math.floor(Math.random()*alphabet.length)];
-
-if(Math.random()<.5){
-
-currentQuestion={type:"letter",answer:letter};
-
-question.textContent=
-"¿Qué letra representa este código?\n\n"+codes[letter];
-
-answer.placeholder="Escribe la letra...";
-
-}else{
-
-currentQuestion={type:"code",answer:codes[letter]};
-
-question.textContent=
-"¿Cuál es el código de la letra "+letter+"?";
-
-answer.placeholder="Escribe el código...";
-
-}
-
-}
-
-function playSound(correct){
-
-if(saved.sound!=="on")return;
-
-try{
-const AudioContext=window.AudioContext||window.webkitAudioContext;
-if(!AudioContext)return;
-
-const context=new AudioContext();
-const oscillator=context.createOscillator();
-const gain=context.createGain();
-
-oscillator.connect(gain);
-gain.connect(context.destination);
-
-oscillator.frequency.value=correct?660:220;
-oscillator.type="sine";
-
-gain.gain.setValueAtTime(.07,context.currentTime);
-gain.gain.exponentialRampToValueAtTime(.001,context.currentTime+.18);
-
-oscillator.start();
-oscillator.stop(context.currentTime+.18);
-oscillator.onended=()=>context.close();
-
-}catch(error){}
-
-}
-
-function checkAnswer(){
-
-if(answered)return;
-
-if(!answer.value.trim()){
-
-feedback.textContent="Escribe una respuesta primero.";
-feedback.style.color="#eab308";
-
-return;
-
-}
-
-answered=true;
-answer.disabled=true;
-
-saved.totalAnswered++;
-
-let correct=false;
-
-if(currentQuestion.type==="letter"){
-
-correct=answer.value.trim().toUpperCase()===currentQuestion.answer;
-
-}else{
-
-correct=normalizeCode(answer.value)===currentQuestion.answer;
-
-}
-
-if(correct){
-
-saved.score++;
-saved.streak++;
-saved.correctAnswers++;
-
-saved.bestStreak=Math.max(saved.bestStreak,saved.streak);
-
-feedback.textContent="¡Correcto! 🎉 +1 punto";
-feedback.style.color="#22c55e";
-
-playSound(true);
-
-}else{
-
-saved.streak=0;
-
-feedback.textContent="¡Casi! La respuesta era: "+currentQuestion.answer;
-feedback.style.color="#ef4444";
-
-playSound(false);
-
-}
-
-saveData();
-updateStats();
-
-}
-
-document.getElementById("check").onclick=checkAnswer;
-document.getElementById("next").onclick=newQuestion;
-
-answer.addEventListener("keydown",event=>{
-
-if(event.key==="Enter"){
-
-if(answered)newQuestion();
-else checkAnswer();
-
-}
-
-});
-
-newQuestion();
-
-// =================================
-// IDIOMAS
-// =================================
 
 const translations={
-
 es:{
-subtitle:"Tu idioma, tus reglas.",
-translator:"🌐 Traductor",
-learning:"🎮 Aprender",
-progress:"📊 Progreso",
-settings:"⚙️ Ajustes",
-forward:"Cualquier idioma → Ayoubtaal",
-reverse:"Ayoubtaal → Cualquier idioma",
-inputTitle:"Escribe en cualquier idioma",
-outputTitle:"Traducción Ayoubtaal",
-inputReverse:"Escribe en Ayoubtaal",
-outputReverse:"Resultado en letras latinas",
-copy:"📋 Copiar",
-clear:"🗑️ Borrar",
-learnTitle:"🎮 Aprender AyoubTaal",
-learnSubtitle:"¡Aprende jugando!",
-points:"Puntos",
-streak:"Racha",
-level:"Nivel",
-alphabet:"🔤 Alfabeto AyoubTaal",
-alphabetHint:"Pulsa una letra para aprender su código.",
-quiz:"🧠 Practica tus conocimientos",
-settingsTitle:"⚙️ Ajustes",
-language:"🌐 Idioma",
-theme:"🎨 Color de la aplicación",
-purple:"💜 Morado",
-white:"🤍 Blanco",
-check:"Comprobar respuesta",
-next:"Siguiente pregunta →"
+subtitle:"Tu idioma, tus reglas.",translator:"🌐 Traductor",learning:"🎮 Aprender",progress:"📊 Progreso",settings:"⚙️ Ajustes",
+forward:"Cualquier idioma → Ayoubtaal",reverse:"Ayoubtaal → Cualquier idioma",inputTitle:"Escribe en cualquier idioma",outputTitle:"Traducción Ayoubtaal",inputReverse:"Escribe en Ayoubtaal",outputReverse:"Resultado en letras latinas",inputPlaceholder:"Escribe aquí...",
+copy:"📋 Copiar",copied:"¡Copiado!",clear:"🗑️ Borrar",learnTitle:"🎮 Aprender AyoubTaal",learnSubtitle:"¡Aprende jugando!",alphabet:"🔤 Alfabeto AyoubTaal",alphabetHint:"Pulsa una letra para aprender su código.",howTitle:"💡 Cómo funciona AyoubTaal",howText:"Cada letra tiene una posición en una cuadrícula de 5 por 5. El primer grupo de puntos indica la fila y el segundo la columna. Por ejemplo, una fila y una columna se representan con puntos.",
+quiz:"🧠 Practica tus conocimientos",question:"Preparando pregunta...",answerPlaceholder:"Escribe tu respuesta...",letterPlaceholder:"Escribe la letra...",codePlaceholder:"Escribe el código...",check:"Comprobar respuesta",next:"Siguiente pregunta →",empty:"Escribe una respuesta primero.",correct:"¡Correcto! 🎉 +1 punto",wrong:"¡Casi! La respuesta era: ",
+progressTitle:"📊 Mi progreso",progressSubtitle:"Tus estadísticas y tus logros.",points:"⭐ Puntos",streak:"🔥 Racha",level:"📈 Nivel",record:"🏆 Récord",questions:"📝 Preguntas",accuracy:"🎯 Precisión",summary:"📚 Resumen",noStats:"Todavía no hay estadísticas. ¡Empieza a jugar!",correctAnswers:"Respuestas correctas: ",wrongAnswers:"Respuestas incorrectas: ",currentLevel:"Nivel actual: ",bestStreak:"Mejor racha: ",
+settingsTitle:"⚙️ Ajustes",language:"🌐 Idioma",theme:"🎨 Color de la aplicación",purple:"💜 Morado",white:"🤍 Blanco",sound:"🔊 Sonidos",on:"Activados",off:"Desactivados",data:"💾 Datos",dataText:"Tu progreso se guarda automáticamente en este dispositivo.",reset:"Reiniciar progreso",resetConfirm:"¿Seguro que quieres reiniciar todos tus puntos y estadísticas?",resetDone:"¡Progreso reiniciado!",
+letter:"Letra ",letterCK:"Letra C / K",secretTitle:"Acceso especial",secretIntro:"Has encontrado una zona especial de AyoubTaal.",secretPlaceholder:"Introduce el código...",secretCheck:"Desbloquear",secretWrong:"Código incorrecto. ¡Sigue buscando!",secretSuccess:"¡Secreto desbloqueado!",secretClose:"Continuar",secretBack:"Volver",community:"Gracias por formar parte de la comunidad AyoubTaal. Este idioma lo construimos entre todos.",copiedFail:"No se pudo copiar el texto."
 },
-
 ar:{
-subtitle:"لغتك، قواعدك.",
-translator:"🌐 الترجمة",
-learning:"🎮 التعلم",
-progress:"📊 التقدم",
-settings:"⚙️ الإعدادات",
-forward:"أي لغة → أيوبتال",
-reverse:"أيوبتال → أي لغة",
-inputTitle:"اكتب بأي لغة",
-outputTitle:"ترجمة أيوبتال",
-inputReverse:"اكتب بأيوبتال",
-outputReverse:"النتيجة بالحروف",
-copy:"📋 نسخ",
-clear:"🗑️ مسح",
-learnTitle:"🎮 تعلم أيوبتال",
-learnSubtitle:"تعلم من خلال اللعب!",
-points:"النقاط",
-streak:"التتابع",
-level:"المستوى",
-alphabet:"🔤 أبجدية أيوبتال",
-alphabetHint:"اضغط على حرف لتعلم رمزه.",
-quiz:"🧠 اختبر معلوماتك",
-settingsTitle:"⚙️ الإعدادات",
-language:"🌐 اللغة",
-theme:"🎨 لون التطبيق",
-purple:"💜 بنفسجي",
-white:"🤍 أبيض",
-check:"تحقق من الإجابة",
-next:"السؤال التالي ←"
+subtitle:"لغتك، قواعدك.",translator:"🌐 الترجمة",learning:"🎮 التعلم",progress:"📊 التقدم",settings:"⚙️ الإعدادات",
+forward:"أي لغة → أيوبتال",reverse:"أيوبتال → أي لغة",inputTitle:"اكتب بأي لغة",outputTitle:"ترجمة أيوبتال",inputReverse:"اكتب بأيوبتال",outputReverse:"النتيجة بالحروف اللاتينية",inputPlaceholder:"اكتب هنا...",
+copy:"📋 نسخ",copied:"تم النسخ!",clear:"🗑️ مسح",learnTitle:"🎮 تعلم أيوبتال",learnSubtitle:"تعلم من خلال اللعب!",alphabet:"🔤 أبجدية أيوبتال",alphabetHint:"اضغط على حرف لتعلم رمزه.",howTitle:"💡 كيف تعمل أيوبتال؟",howText:"لكل حرف موقع في شبكة من 5 في 5. تشير مجموعة النقاط الأولى إلى الصف والثانية إلى العمود. يتم تمثيل الصف والعمود بالنقاط.",
+quiz:"🧠 اختبر معلوماتك",question:"جارٍ إعداد السؤال...",answerPlaceholder:"اكتب إجابتك...",letterPlaceholder:"اكتب الحرف...",codePlaceholder:"اكتب الرمز...",check:"تحقق من الإجابة",next:"السؤال التالي ←",empty:"اكتب إجابة أولاً.",correct:"صحيح! 🎉 +1 نقطة",wrong:"قريب! الإجابة هي: ",
+progressTitle:"📊 تقدمي",progressSubtitle:"إحصائياتك وإنجازاتك.",points:"⭐ النقاط",streak:"🔥 التتابع",level:"📈 المستوى",record:"🏆 الرقم القياسي",questions:"📝 الأسئلة",accuracy:"🎯 الدقة",summary:"📚 الملخص",noStats:"لا توجد إحصائيات بعد. ابدأ اللعب!",correctAnswers:"الإجابات الصحيحة: ",wrongAnswers:"الإجابات الخاطئة: ",currentLevel:"المستوى الحالي: ",bestStreak:"أفضل سلسلة: ",
+settingsTitle:"⚙️ الإعدادات",language:"🌐 اللغة",theme:"🎨 لون التطبيق",purple:"💜 بنفسجي",white:"🤍 أبيض",sound:"🔊 الأصوات",on:"مفعّلة",off:"متوقفة",data:"💾 البيانات",dataText:"يتم حفظ تقدمك تلقائياً على هذا الجهاز.",reset:"إعادة تعيين التقدم",resetConfirm:"هل تريد بالتأكيد إعادة تعيين جميع النقاط والإحصائيات؟",resetDone:"تمت إعادة تعيين التقدم!",
+letter:"الحرف ",letterCK:"الحرف C / K",secretTitle:"دخول خاص",secretIntro:"لقد وجدت منطقة خاصة في أيوبتال.",secretPlaceholder:"أدخل الرمز...",secretCheck:"فتح",secretWrong:"رمز غير صحيح. استمر في البحث!",secretSuccess:"تم فتح السر!",secretClose:"متابعة",secretBack:"رجوع",community:"شكراً لكونك جزءاً من مجتمع أيوبتال. نحن نبني هذه اللغة معاً.",copiedFail:"تعذر نسخ النص."
 },
-
 nl:{
-subtitle:"Jouw taal, jouw regels.",
-translator:"🌐 Vertaler",
-learning:"🎮 Leren",
-progress:"📊 Voortgang",
-settings:"⚙️ Instellingen",
-forward:"Elke taal → Ayoubtaal",
-reverse:"Ayoubtaal → Elke taal",
-inputTitle:"Schrijf in een taal",
-outputTitle:"Ayoubtaal vertaling",
-inputReverse:"Schrijf in Ayoubtaal",
-outputReverse:"Resultaat in letters",
-copy:"📋 Kopiëren",
-clear:"🗑️ Wissen",
-learnTitle:"🎮 AyoubTaal leren",
-learnSubtitle:"Leer door te spelen!",
-points:"Punten",
-streak:"Reeks",
-level:"Niveau",
-alphabet:"🔤 AyoubTaal alfabet",
-alphabetHint:"Druk op een letter om de code te leren.",
-quiz:"🧠 Test je kennis",
-settingsTitle:"⚙️ Instellingen",
-language:"🌐 Taal",
-theme:"🎨 Appkleur",
-purple:"💜 Paars",
-white:"🤍 Wit",
-check:"Antwoord controleren",
-next:"Volgende vraag →"
+subtitle:"Jouw taal, jouw regels.",translator:"🌐 Vertaler",learning:"🎮 Leren",progress:"📊 Voortgang",settings:"⚙️ Instellingen",
+forward:"Elke taal → Ayoubtaal",reverse:"Ayoubtaal → Elke taal",inputTitle:"Schrijf in een taal",outputTitle:"Ayoubtaal vertaling",inputReverse:"Schrijf in Ayoubtaal",outputReverse:"Resultaat in Latijnse letters",inputPlaceholder:"Schrijf hier...",
+copy:"📋 Kopiëren",copied:"Gekopieerd!",clear:"🗑️ Wissen",learnTitle:"🎮 AyoubTaal leren",learnSubtitle:"Leer door te spelen!",alphabet:"🔤 AyoubTaal alfabet",alphabetHint:"Druk op een letter om de code te leren.",howTitle:"💡 Hoe werkt AyoubTaal?",howText:"Elke letter heeft een positie in een raster van 5 bij 5. De eerste puntengroep geeft de rij aan en de tweede de kolom. De rij en kolom worden met punten weergegeven.",
+quiz:"🧠 Test je kennis",question:"Vraag voorbereiden...",answerPlaceholder:"Typ je antwoord...",letterPlaceholder:"Typ de letter...",codePlaceholder:"Typ de code...",check:"Antwoord controleren",next:"Volgende vraag →",empty:"Typ eerst een antwoord.",correct:"Goed! 🎉 +1 punt",wrong:"Bijna! Het antwoord was: ",
+progressTitle:"📊 Mijn voortgang",progressSubtitle:"Jouw statistieken en prestaties.",points:"⭐ Punten",streak:"🔥 Reeks",level:"📈 Niveau",record:"🏆 Record",questions:"📝 Vragen",accuracy:"🎯 Nauwkeurigheid",summary:"📚 Samenvatting",noStats:"Nog geen statistieken. Begin met spelen!",correctAnswers:"Goede antwoorden: ",wrongAnswers:"Foute antwoorden: ",currentLevel:"Huidig niveau: ",bestStreak:"Beste reeks: ",
+settingsTitle:"⚙️ Instellingen",language:"🌐 Taal",theme:"🎨 Appkleur",purple:"💜 Paars",white:"🤍 Wit",sound:"🔊 Geluiden",on:"Aan",off:"Uit",data:"💾 Gegevens",dataText:"Je voortgang wordt automatisch op dit apparaat opgeslagen.",reset:"Voortgang resetten",resetConfirm:"Weet je zeker dat je alle punten en statistieken wilt resetten?",resetDone:"Voortgang gereset!",
+letter:"Letter ",letterCK:"Letter C / K",secretTitle:"Speciale toegang",secretIntro:"Je hebt een speciaal gedeelte van AyoubTaal gevonden.",secretPlaceholder:"Voer de code in...",secretCheck:"Ontgrendelen",secretWrong:"Verkeerde code. Blijf zoeken!",secretSuccess:"Geheim ontgrendeld!",secretClose:"Doorgaan",secretBack:"Terug",community:"Bedankt dat je deel uitmaakt van de AyoubTaal-gemeenschap. Samen bouwen we aan deze taal.",copiedFail:"De tekst kon niet worden gekopieerd."
 }
-
 };
 
-let currentLanguage="es";
+let currentLanguage="es",direction="forward";
+const $=id=>document.getElementById(id);
+const input=$("input"),output=$("output"),answer=$("answer"),question=$("question"),feedback=$("feedback");
+const t=()=>translations[currentLanguage];
 
+function encode(text){
+return text.toUpperCase().trim().split(/\s+/).map(word=>[...word].map(char=>{
+if(char==="Ñ")return "[Ñ]";
+const normalized=char.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+return codes[normalized]||char;
+}).join(" / ")).join(WORD_SEPARATOR);
+}
+function normalizeCode(token){return token.trim().replace(/^\/+|\/+$/g,"").trim().replace(/\s+/g," ")}
+function decode(text){
+return text.trim().split(/\s*\/\s{3,}\s*\//).map(word=>word.split("/").map(token=>{
+token=normalizeCode(token);
+return token==="[Ñ]"?"Ñ":reverseCodes[token]||token;
+}).join("")).join(" ");
+}
+function translate(){
+const text=input.value;
+output.textContent=!text.trim()?"":direction==="forward"?encode(text):decode(text);
+}
 function updateTranslatorLabels(){
-
-const t=translations[currentLanguage];
-
-document.getElementById("forward").textContent=t.forward;
-document.getElementById("reverse").textContent=t.reverse;
-
-document.getElementById("inputTitle").textContent=
-direction==="forward"?t.inputTitle:t.inputReverse;
-
-document.getElementById("outputTitle").textContent=
-direction==="forward"?t.outputTitle:t.outputReverse;
-
-document.getElementById("input").placeholder=t.inputTitle;
-
+$("forward").textContent=t().forward;
+$("reverse").textContent=t().reverse;
+$("inputTitle").textContent=direction==="forward"?t().inputTitle:t().inputReverse;
+$("outputTitle").textContent=direction==="forward"?t().outputTitle:t().outputReverse;
+input.placeholder=t().inputPlaceholder;
 }
+input.addEventListener("input",translate);
+$("forward").onclick=()=>{direction="forward";$("forward").classList.add("active");$("reverse").classList.remove("active");translate();updateTranslatorLabels()};
+$("reverse").onclick=()=>{direction="reverse";$("reverse").classList.add("active");$("forward").classList.remove("active");translate();updateTranslatorLabels()};
+$("copy").onclick=async()=>{
+if(!output.textContent)return;
+try{await navigator.clipboard.writeText(output.textContent);$("copy").textContent=t().copied;setTimeout(()=>$("copy").textContent=t().copy,1200)}
+catch(e){ale
+rt(t().copiedFail)}
+};
+$("clear").onclick=()=>{input.value="";output.textContent=""};
 
-function updateLanguage(){
+document.querySelectorAll(".nav-button").forEach(button=>button.onclick=()=>{
+document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+document.querySelectorAll(".nav-button").forEach(nav=>nav.classList.remove("active"));
+$(button.dataset.page).classList.add("active");
+button.classList.add("active");
+});
 
-currentLanguage=document.getElementById("language").value;
-
-const t=translations[currentLanguage];
-
-document.documentElement.lang=currentLanguage;
-document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
-
-document.getElementById("subtitle").textContent=t.subtitle;
-
-document.getElementById("navTranslator").textContent=t.translator;
-document.getElementById("navLearning").textContent=t.learning;
-document.getElementById("navProgress").textContent=t.progress;
-document.getElementById("navSettings").textContent=t.settings;
-
-document.getElementById("copy").textContent=t.copy;
-document.getElementById("clear").textContent=t.clear;
-
-document.getElementById("learnTitle").textContent=t.learnTitle;
-document.getElementById("learnSubtitle").textContent=t.learnSubtitle;
-
-document.getElementById("alphabetTitle").textContent=t.alphabet;
-document.getElementById("alphabetHint").textContent=t.alphabetHint;
-document.getElementById("quizTitle").textContent=t.quiz;
-
-document.getElementById("settingsTitle").textContent=t.settingsTitle;
-document.getElementById("languageLabel").textContent=t.language;
-document.getElementById("themeLabel").textContent=t.theme;
-
-document.querySelector('#theme option[value="purple"]').textContent=t.purple;
-document.querySelector('#theme option[value="white"]').textContent=t.white;
-
-document.getElementById("check").textContent=t.check;
-document.getElementById("next").textContent=t.next;
-
-updateTranslatorLabels();
-
+function buildGrid(){
+const grid=$("alphabetGrid");grid.innerHTML="";
+const empty=document.createElement("div");empty.className="grid-number";grid.appendChild(empty);
+for(let c=1;c<=5;c++){const n=document.createElement("div");n.className="grid-number";n.textContent=c;grid.appendChild(n)}
+letters.forEach((row,r)=>{
+const n=document.createElement("div");n.className="grid-number";n.textContent=r+1;grid.appendChild(n);
+row.forEach(letter=>{
+const b=document.createElement("button");b.className="letter";b.textContent=letter==="C"?"C/K":letter;
+b.onclick=()=>{
+document.querySelectorAll(".letter").forEach(x=>x.classList.remove("selected"));
+b.classList.add("selected");$("letterInfo").style.display="block";
+$("selectedLetter").textContent=letter==="C"?t().letterCK:t().letter+letter;
+$("selectedCode").textContent=codes[letter];
+};
+grid.appendChild(b);
+});
+});
 }
+buildGrid();
 
-document.getElementById("language").addEventListener("change",()=>{
-saved.language=document.getElementById("language").value;
-saveData();
-updateLanguage();
+let currentQuestion=null,answered=false;
+function getLevel(){return saved.score>=30?5:saved.score>=20?4:saved.score>=10?3:saved.score>=5?2:1}
+function updateStats(){
+$("score").textContent=saved.score;$("streak").textContent=saved.streak;$("level").textContent=getLevel();
+$("bestStreak").textContent=saved.bestStreak;$("totalAnswered").textContent=saved.totalAnswered;
+$("accuracy").textContent=(saved.totalAnswered?Math.round(saved.correctAnswers/saved.totalAnswered*100):0)+"%";
+$("progressDetails").textContent=saved.totalAnswered?
+t().correctAnswers+saved.correctAnswers+"\n"+t().wrongAnswers+(saved.totalAnswered-saved.correctAnswers)+"\n"+t().currentLevel+getLevel()+"\n"+t().bestStreak+saved.bestStreak:t().noStats;
+}
+function newQuestion(){
+answered=false;answer.disabled=false;answer.value="";feedback.textContent="";feedback.style.color="var(--text)";
+const letter=alphabet[Math.floor(Math.random()*alphabet.length)];
+if(Math.random()<.5){
+currentQuestion={type:"letter",answer:letter};
+question.textContent=({
+es:"¿Qué letra representa este código?\n\n",
+ar:"ما الحرف الذي يمثله هذا الرمز؟\n\n",
+nl:"Welke letter hoort bij deze code?\n\n"
+}[currentLanguage])+codes[letter];
+answer.placeholder=t().letterPlaceholder;
+}else{
+currentQuestion={type:"code",answer:codes[letter]};
+question.textContent=({
+es:"¿Cuál es el código de la letra ",
+ar:"ما رمز الحرف ",
+nl:"Wat is de code van de letter "
+}[currentLanguage])+letter+"?";
+answer.placeholder=t().codePlaceholder;
+}
+}
+function playSound(correct){
+if(saved.sound!=="on")return;
+try{
+const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+const ctx=new AC(),osc=ctx.createOscillator(),gain=ctx.createGain();
+osc.connect(gain);gain.connect(ctx.destination);osc.frequency.value=correct?660:220;osc.type="sine";
+gain.gain.setValueAtTime(.07,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);
+osc.start();osc.stop(ctx.currentTime+.18);osc.onended=()=>ctx.close();
+}catch(e){}
+}
+function checkAnswer(){
+if(answered)return;
+if(!answer.value.trim()){feedback.textContent=t().empty;feedback.style.color="#eab308";return}
+answered=true;answer.disabled=true;saved.totalAnswered++;
+const correct=currentQuestion.type==="letter"
+?answer.value.trim().toUpperCase()===currentQuestion.answer
+:normalizeCode(answer.value)===currentQuestion.answer;
+if(correct){
+saved.score++;saved.streak++;saved.correctAnswers++;saved.bestStreak=Math.max(saved.bestStreak,saved.streak);
+feedback.textContent=t().correct;feedback.style.color="#22c55e";playSound(true);
+}else{
+saved.streak=0;feedback.textContent=t().wrong+currentQuestion.answer;feedback.style.color="#ef4444";playSound(false);
+}
+saveData();updateStats();
+}
+$("check").onclick=checkAnswer;
+$("next").onclick=newQuestion;
+answer.addEventListener("keydown",e=>{
+if(e.key==="Enter"){if(answered)newQuestion();else checkAnswer()}
 });
-
-// =================================
-// TEMA Y OTROS AJUSTES
-// =================================
-
-document.getElementById("theme").addEventListener("change",event=>{
-
-saved.theme=event.target.value;
-document.body.classList.toggle("white",saved.theme==="white");
-saveData();
-
-});
-
-document.getElementById("sound").addEventListener("change",event=>{
-
-saved.sound=event.target.value;
-saveData();
-
-});
-
-document.getElementById("resetProgress").onclick=()=>{
-
-if(!confirm("¿Seguro que quieres reiniciar todos tus puntos y estadísticas?"))return;
-
-saved.score=0;
-saved.streak=0;
-saved.bestStreak=0;
-saved.totalAnswered=0;
-saved.correctAnswers=0;
-
-saveData();
-updateStats();
-
-currentQuestion=null;
-answered=false;
-
-question.textContent="Preparando pregunta...";
-answer.value="";
-answer.disabled=false;
-feedback.textContent="";
-
 newQuestion();
 
-alert("¡Progreso reiniciado!");
+function updateLanguage(){
+currentLanguage=$("language").value;const x=t();
+document.documentElement.lang=currentLanguage;
+document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
+$("subtitle").textContent=x.subtitle;
+$("navTranslator").textContent=x.translator;
+$("navLearning").textContent=x.learning;
+$("navProgress").textContent=x.progress;
+$("navSettings").textContent=x.settings;
+$("learnTitle").textContent=x.learnTitle;
+$("learnSubtitle").textContent=x.learnSubtitle;
+$("alphabetTitle").textContent=x.alphabet;
+$("alphabetHint").textContent=x.alphabetHint;
+$("howTitle").textContent=x.howTitle;
+$("howText").textContent=x.howText;
+$("quizTitle").textContent=x.quiz;
+$("progressTitle").textContent=x.progressTitle;
+$("progressSubtitle").textContent=x.progressSubtitle;
+$("pointsLabel").textContent=x.points;
+$("streakLabel").textContent=x.streak;
+$("levelLabel").textContent=x.level;
+$("recordLabel").textContent=x.record;
+$("questionsLabel").textContent=x.questions;
+$("accuracyLabel").textContent=x.accuracy;
+$("summaryTitle").textContent=x.summary;
+$("settingsTitle").textContent=x.settingsTitle;
+$("languageLabel").textContent=x.language;
+$("themeLabel").textContent=x.theme;
+$("soundLabel").textContent=x.sound;
+$("dataTitle").textContent=x.data;
+$("dataText").textContent=x.dataText;
+$("resetProgress").textContent=x.reset;
+$("theme").options[0].textContent=x.purple;
+$("theme").options[1].textContent=x.white;
+$("sound").options[0].textContent=x.on;
+$("sound").options[1].textContent=x.off;
+$("secretTitle").textContent=x.secretTitle;
+$("secretIntro").textContent=x.secretIntro;
+$("secretInput").placeholder=x.secretPlaceholder;
+$("secretCheck").textContent=x.secretCheck;
+$("secretSuccessTitle").textContent=x.secretSuccess;
+$("secretClose").textContent=x.secretClose;
+$("secretBack").textContent=x.secretBack;
+$("check").textContent=x.check;
+$("next").textContent=x.next;
+$("copy").textContent=x.copy;
+$("clear").textContent=x.clear;
+updateTranslatorLabels();updateStats();
+if(currentQuestion&&!answered)newQuestion();
+}
 
+$("language").addEventListener("change",()=>{
+saved.language=$("language").value;saveData();updateLanguage();
+});
+$("theme").addEventListener("change",e=>{
+saved.theme=e.target.value;
+document.body.classList.toggle("white",saved.theme==="white");
+saveData();
+});
+$("sound").addEventListener("change",e=>{
+saved.sound=e.target.value;saveData();
+});
+$("resetProgress").onclick=()=>{
+if(!confirm(t().resetConfirm))return;
+saved.score=saved.streak=saved.bestStreak=saved.totalAnswered=saved.correctAnswers=0;
+saveData();updateStats();currentQuestion=null;answered=false;
+question.textContent=t().question;answer.value="";answer.disabled=false;feedback.textContent="";
+newQuestion();alert(t().resetDone);
 };
 
-// =================================
 // EASTER EGG
-// =================================
+let secretTaps=0,secretUnlocked=false,secretTimer=null;
+const secretTrigger=$("secretTrigger"),secretPage=$("secretPage"),secretInput=$("secretInput"),secretFeedback=$("secretFeedback");
 
-let secretTaps=0;
-let secretUnlocked=false;
-let secretTimer=null;
+// Código secreto camuflado.
+const secretCode=String.fromCharCode(...[111,99,105,108,109,106,104,110].map(n=>n^91));
 
-const secretTrigger=document.getElementById("secretTrigger");
-const secretPage=document.getElementById("secretPage");
-const secretInput=document.getElementById("secretInput");
-const secretFeedback=document.getElementById("secretFeedback");
-
-// Código secreto codificado.
-const secretCode=String.fromCharCode(
-...[127,123,112,125,120,113,122,126].map(n=>n^73)
-);
-
-// Pista visual muy discreta.
 const hiddenClue=document.createElement("span");
 hiddenClue.className="hidden-clue";
 hiddenClue.textContent=secretCode;
-document.getElementById("subtitle").appendChild(hiddenClue);
-
-// La entrada no aparece hasta descubrir la interacción.
+secretTrigger.appendChild(hiddenClue);
 
 secretTrigger.addEventListener("click",()=>{
-
 if(secretUnlocked)return;
-
 secretTaps++;
-
 clearTimeout(secretTimer);
-
-secretTimer=setTimeout(()=>{
-secretTaps=0;
-},2500);
-
+secretTimer=setTimeout(()=>secretTaps=0,2500);
 if(secretTaps>=5){
-
 secretTaps=0;
-
 secretPage.classList.add("show");
-
 secretInput.value="";
 secretFeedback.textContent="";
-
 secretInput.style.display="block";
-document.getElementById("secretCheck").style.display="inline-block";
-document.getElementById("secretBack").style.display="inline-block";
-document.getElementById("secretSuccess").style.display="none";
-
+$("secretCheck").style.display="inline-block";
+$("secretBack").style.display="inline-block";
+$("secretSuccess").style.display="none";
 }
-
 });
 
 secretInput.addEventListener("input",()=>{
 secretInput.value=secretInput.value.replace(/\D/g,"").slice(0,8);
 });
 
-document.getElementById("secretCheck").onclick=()=>{
-
-const attempt=secretInput.value.trim();
-
-if(/^\d{8}$/.test(attempt)&&attempt===secretCode){
-
+$("secretCheck").onclick=()=>{
+if(/^\d{8}$/.test(secretInput.value.trim())&&secretInput.value.trim()===secretCode){
 secretUnlocked=true;
-
-document.getElementById("secretSuccess").style.display="block";
-
+$("secretSuccess").style.display="block";
 secretInput.style.display="none";
-document.getElementById("secretCheck").style.display="none";
-document.getElementById("secretBack").style.display="none";
-
+$("secretCheck").style.display="none";
+$("secretBack").style.display="none";
 secretFeedback.textContent="";
-
-document.getElementById("communityMessage").textContent=
-atob("R3JhY2lhcyBwb3IgZm9ybWFyIHBhcnRlIGRlIGxhIGNvbXVuaWRhZCBBeW91YlRhYWwuIEVzdGUgaWRpb21hIGxvIGNvbnN0cnVpbW9zIGVudHJlIHRvZG9zLg==");
-
+$("communityMessage").textContent=t().community;
 }else{
-
-secretFeedback.textContent="Código incorrecto. ¡Sigue buscando!";
-
+secretFeedback.textContent=t().secretWrong;
 }
-
 };
 
-secretInput.addEventListener("keydown",event=>{
-
-if(event.key==="Enter"){
-document.getElementById("secretCheck").click();
-}
-
+secretInput.addEventListener("keydown",e=>{
+if(e.key==="Enter")$("secretCheck").click();
 });
+$("secretBack").onclick=()=>$("secretPage").classList.remove("show");
+$("secretClose").onclick=()=>$("secretPage").classList.remove("show");
 
-document.getElementById("secretBack").onclick=()=>{
-secretPage.classList.remove("show");
-};
-
-document.getElementById("secretClose").onclick=()=>{
-secretPage.classList.remove("show");
-};
-
-// =================================
 // INICIAR
-// =================================
-
 loadData();
 updateLanguage();
-
 </script>
 </body>
 </html>
